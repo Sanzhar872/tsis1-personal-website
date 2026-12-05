@@ -1,0 +1,108 @@
+# Sanzhar Saparkhan — personal website
+
+Личный сайт-визитка Санжара Сапархана, студента KBTU (School of Information Technology and Engineering, «Информационные системы»). Учебный проект TSIS #01 по Software Engineering.
+
+- Три языка: қазақша / русский / English (по умолчанию — русский).
+- Чистый HTML5 + CSS3 + vanilla JavaScript: без фреймворков, npm, сборщиков и CDN.
+- Светлая и тёмная тема (`prefers-color-scheme`), анимации с учётом `prefers-reduced-motion`.
+- Хостинг: InfinityFree (Apache).
+
+## Ссылки
+
+| Что | Ссылка |
+|---|---|
+| Сайт | _добавить после деплоя на InfinityFree_ |
+| GitHub | https://github.com/Sanzhar872 |
+| LinkedIn | https://www.linkedin.com/in/%D1%81%D0%B0%D0%BD%D0%B6%D0%B0%D1%80-%D1%81%D0%B0%D0%BF%D0%B0%D1%80%D1%85%D0%B0%D0%BD-70a88b353/ |
+| Auto Razbor Zhomart | https://auto-razbor-zhomart.vercel.app |
+| Autoparts Sales Tracker | https://autoparts-sales-tracker.vercel.app |
+| Cinema Web (командный) | https://cinema-web-zeta.vercel.app |
+
+## Структура
+
+```
+/
+├── index.html          Главная: имя, представление, «Чем горжусь», планы
+├── education.html      KBTU, специальность, школа, изученные предметы
+├── projects.html       Проекты (карточки) и опыт работы на авторазборе
+├── about.html          Интересы, навыки, языки, внеучебная деятельность
+├── contact.html        GitHub, LinkedIn, заявление о приватности
+├── 404.html            Страница ошибки (пути от корня: /assets/…)
+├── .htaccess           HTTPS-редирект, ErrorDocument 404, заголовки безопасности
+├── assets/
+│   ├── css/style.css   Все стили, CSS-переменные в :root
+│   ├── js/main.js      Бургер-меню, анимации появления
+│   ├── js/i18n.js      Логика переключения языка
+│   ├── js/i18n/        Словари kk.js, ru.js, en.js
+│   └── img/            favicon.svg (сюда же — будущее фото)
+├── tools/check-i18n.js Проверка словарей
+├── docs/               Исходное ТЗ, журнал работы, позже — UML и отчёт
+├── README.md
+├── AGENTS.md           Инструкции для AI-агентов и критерии приёмки
+└── LICENSE             MIT
+```
+
+## Локальный запуск
+
+Сборка не нужна. Есть два варианта:
+
+1. **Просто открыть `index.html`** двойным щелчком. Работает всё, кроме `404.html`: в ней пути от корня сайта (`/assets/...`), чтобы она корректно открывалась на любом URL сервера.
+2. **Локальный сервер** (ближе к хостингу):
+   ```bash
+   python -m http.server 8080
+   ```
+   Затем открыть http://localhost:8080.
+
+Проверка словарей (нужен Node.js, без зависимостей):
+
+```bash
+node tools/check-i18n.js
+```
+
+## Деплой на InfinityFree
+
+1. Создать аккаунт и сайт на InfinityFree и выбрать бесплатный поддомен.
+2. В панели включить бесплатный SSL-сертификат и дождаться, пока он заработает. Пока HTTPS не готов, редирект из `.htaccess` будет вести на неработающий адрес.
+3. Открыть **File Manager** (или подключиться по FTP, например через FileZilla) и перейти в папку `htdocs`.
+4. Удалить из `htdocs` стандартный `index2.html` / `default.php`, если он есть.
+5. Загрузить в `htdocs` **содержимое** проекта: `index.html`, `education.html`, `projects.html`, `about.html`, `contact.html`, `404.html`, `.htaccess` и папку `assets/`. Папки `docs/`, `tools/`, `.git/` и файлы `*.md` загружать не нужно; если они всё же попадут на сервер, `.htaccess` закрывает к ним доступ.
+6. Проверить: `http://…` перенаправляет на `https://…`, несуществующий адрес показывает нашу 404, переключатель языков работает.
+
+> InfinityFree при первом визите может показать проверку браузера с технической cookie `__test`. Это механизм хостинга, а не сайта; он упомянут в privacy statement.
+
+## Как добавить или изменить текст
+
+Все тексты лежат в трёх словарях: `assets/js/i18n/kk.js`, `ru.js`, `en.js`. Набор ключей в них должен совпадать.
+
+1. Придумать ключ по схеме `раздел.подраздел.имя`, например `about.extra.hackathon`.
+2. Добавить его **во все три** словаря.
+3. В HTML добавить элемент с атрибутом `data-i18n` и русским текстом как fallback:
+   ```html
+   <li data-i18n="about.extra.hackathon">Русский текст из ru.js</li>
+   ```
+   Для атрибутов (`alt`, `aria-label`, `title`, `content`):
+   ```html
+   <img src="assets/img/photo.jpg" alt="Фото" data-i18n-attr="alt:common.photoAlt">
+   ```
+4. Запустить `node tools/check-i18n.js`. Скрипт проверит, что ключи совпадают, значения не пустые, все ключи из HTML есть в словарях, а русский fallback совпадает с `ru.js`.
+
+Элемент с `data-i18n` должен содержать только текст: при смене языка его содержимое целиком заменяется через `textContent`.
+
+## Как заменить аватар на фото
+
+В `index.html` заменить блок `<div class="avatar" …>SS</div>` на
+`<img class="avatar" src="assets/img/photo.jpg" alt="Санжар Сапархан" data-i18n-attr="alt:common.name" width="144" height="144">`.
+Для фото лучше взять квадратное изображение в WebP/JPEG весом до 100 KB.
+
+## Внешние ресурсы и лицензии
+
+| Ресурс | Где используется | Лицензия |
+|---|---|---|
+| Системные шрифты ОС (`system-ui`, Segoe UI, Roboto, SF Pro и т. д.) | типографика | шрифты установлены на устройстве посетителя; сайт их не распространяет |
+| Иконки и favicon | нарисованы вручную (CSS и SVG) | MIT, как и весь проект |
+
+Внешних библиотек, CDN, веб-шрифтов, аналитики и трекеров нет.
+
+## Лицензия
+
+Код распространяется по лицензии [MIT](LICENSE). Тексты о биографии автора принадлежат автору.
