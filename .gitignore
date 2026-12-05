@@ -1,0 +1,9 @@
+# OS / editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Local Claude Code settings (launch.json for the local preview server is kept)
+.claude/settings.local.json

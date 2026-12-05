@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.home.title">Санжар Сапархан — студент KBTU</title>
+  <meta name="description" content="Личный сайт Санжара Сапархана, студента KBTU («Информационные системы»): образование, проекты, опыт и контакты." data-i18n-attr="content:meta.home.description">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111317" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/i18n/kk.js" defer></script>
+  <script src="assets/js/i18n/ru.js" defer></script>
+  <script src="assets/js/i18n/en.js" defer></script>
+  <script src="assets/js/i18n.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="common.skip">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Санжар Сапархан — на главную" data-i18n-attr="aria-label:common.brandLabel">
+        <span class="brand-mark" aria-hidden="true">SS</span>
+        <span class="brand-name" data-i18n="common.name">Санжар Сапархан</span>
+      </a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню" data-i18n-attr="aria-label:common.menuOpen">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Основная навигация" data-i18n-attr="aria-label:common.navLabel">
+        <ul class="nav-list">
+          <li><a href="index.html" aria-current="page" data-i18n="nav.home">Главная</a></li>
+          <li><a href="education.html" data-i18n="nav.education">Образование</a></li>
+          <li><a href="projects.html" data-i18n="nav.projects">Проекты</a></li>
+          <li><a href="about.html" data-i18n="nav.about">Обо мне</a></li>
+          <li><a href="contact.html" data-i18n="nav.contact">Контакты</a></li>
+        </ul>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Выбор языка" data-i18n-attr="aria-label:common.langLabel">
+        <button type="button" data-lang="kk" lang="kk" aria-pressed="false" title="Переключить на казахский" data-i18n-attr="title:common.langKk">KZ</button>
+        <button type="button" data-lang="ru" lang="ru" aria-pressed="true" title="Переключить на русский" data-i18n-attr="title:common.langRu">RU</button>
+        <button type="button" data-lang="en" lang="en" aria-pressed="false" title="Переключить на английский" data-i18n-attr="title:common.langEn">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="container">
+      <section class="hero" aria-labelledby="page-title">
+        <!-- Avatar placeholder: replace with <img class="avatar" src="assets/img/photo.jpg" alt="…"> later -->
+        <div class="avatar" role="img" aria-label="Аватар с инициалами SS" data-i18n-attr="aria-label:common.avatar">
+          <span aria-hidden="true">SS</span>
+        </div>
+        <div>
+          <h1 id="page-title" data-i18n="common.name">Санжар Сапархан</h1>
+          <p class="lead" data-i18n="home.lead">Студент KBTU, специальность «Информационные системы», Алматы.</p>
+          <p class="hero-intro" data-i18n="home.intro">Делаю веб-приложения, которые решают реальные задачи: от сайта и учёта продаж для авторазбора до командного сервиса покупки билетов в кино.</p>
+          <div class="actions">
+            <a class="btn" href="projects.html" data-i18n="home.ctaProjects">Смотреть проекты</a>
+            <a class="btn btn-ghost" href="contact.html" data-i18n="home.ctaContact">Связаться</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section reveal" aria-labelledby="proud-title">
+        <h2 id="proud-title" class="section-title" data-i18n="home.proud.title">Чем горжусь</h2>
+        <div class="card-grid cols-2">
+          <article class="card">
+            <h3 data-i18n="home.proud.razbor.title">Онлайн-продажи авторазбора</h3>
+            <p data-i18n="home.proud.razbor.text">Сайт, Instagram, TikTok и маркетплейсы Kolesa.kz и OLX. По моей оценке, с июня 2026 года продажи выросли примерно на 50–80%; часть роста также связана с новым завозом запчастей.</p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="home.proud.hall.title">3D Hall в Cinema Web</h3>
+            <p data-i18n="home.proud.hall.text">Моя фича в командном проекте: перед покупкой билета пользователь видит экран в перспективе со своего места.</p>
+          </article>
+        </div>
+        <p><a href="projects.html" data-i18n="home.more">Подробнее о проектах и опыте</a></p>
+      </section>
+
+      <section class="section reveal" aria-labelledby="plans-title">
+        <h2 id="plans-title" class="section-title" data-i18n="home.plans.title">Планы</h2>
+        <ul>
+          <li data-i18n="home.plans.business">Развивать бизнес авторазбора.</li>
+          <li data-i18n="home.plans.masters">Поступить в магистратуру в Европе.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        <span data-i18n="footer.rights">© 2026 Санжар Сапархан</span> ·
+        <span data-i18n="footer.note">Без cookies и аналитики.</span>
+        <a href="contact.html#privacy" data-i18n="footer.privacy">Приватность</a>
+      </p>
+      <ul class="footer-links" aria-label="Профессиональные профили" data-i18n-attr="aria-label:footer.linksLabel">
+        <li><a href="https://github.com/Sanzhar872" target="_blank" rel="noopener noreferrer" aria-label="GitHub (открывается в новой вкладке)" data-i18n-attr="aria-label:footer.githubLabel">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/%D1%81%D0%B0%D0%BD%D0%B6%D0%B0%D1%80-%D1%81%D0%B0%D0%BF%D0%B0%D1%80%D1%85%D0%B0%D0%BD-70a88b353/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (открывается в новой вкладке)" data-i18n-attr="aria-label:footer.linkedinLabel">LinkedIn</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
