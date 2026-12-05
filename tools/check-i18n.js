@@ -1,0 +1,154 @@
+#!/usr/bin/env node
+/*
+ * check-i18n.js — validates the kk / ru / en dictionaries.
+ *
+ * Usage:  node tools/check-i18n.js
+ *
+ * Errors (exit code 1):
+ *   - a dictionary fails to load or is missing
+ *   - key sets differ between dictionaries
+ *   - empty / non-string values
+ *   - a key used in HTML (data-i18n / data-i18n-attr) is missing from dictionaries
+ * Warnings (exit code 0):
+ *   - Russian fallback text in HTML differs from ru.js
+ *   - dictionary keys never used in HTML (may be used from JS)
+ *
+ * No dependencies: only Node's built-in fs, path and vm modules.
+ */
+"use strict";
+
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+
+const ROOT = path.resolve(__dirname, "..");
+const DICT_DIR = path.join(ROOT, "assets", "js", "i18n");
+const LANGS = ["kk", "ru", "en"];
+// Keys referenced only from JavaScript (main.js), not from HTML attributes.
+const JS_ONLY_KEYS = new Set(["common.menuClose"]);
+
+let errors = 0;
+let warnings = 0;
+const error = (msg) => { errors++; console.error("  ERROR  " + msg); };
+const warn = (msg) => { warnings++; console.warn("  WARN   " + msg); };
+
+/* ---------- Load dictionaries in a sandbox ---------- */
+function loadDictionaries() {
+  const sandbox = { window: {} };
+  vm.createContext(sandbox);
+  const dicts = {};
+  for (const lang of LANGS) {
+    const file = path.join(DICT_DIR, lang + ".js");
+    if (!fs.existsSync(file)) {
+      error(`missing dictionary file ${path.relative(ROOT, file)}`);
+      continue;
+    }
+    try {
+      vm.runInContext(fs.readFileSync(file, "utf8"), sandbox, { filename: file });
+    } catch (e) {
+      error(`${lang}.js failed to load: ${e.message}`);
+      continue;
+    }
+    const dict = sandbox.window.I18N && sandbox.window.I18N[lang];
+    if (!dict || typeof dict !== "object") {
+      error(`${lang}.js does not define window.I18N.${lang}`);
+      continue;
+    }
+    dicts[lang] = dict;
+  }
+  return dicts;
+}
+
+/* ---------- Compare keys and values ---------- */
+function checkDictionaries(dicts) {
+  const all = new Set();
+  for (const lang of Object.keys(dicts)) Object.keys(dicts[lang]).forEach((k) => all.add(k));
+
+  for (const lang of Object.keys(dicts)) {
+    const keys = new Set(Object.keys(dicts[lang]));
+    for (const key of all) {
+      if (!keys.has(key)) error(`${lang}: missing key "${key}"`);
+    }
+    for (const [key, value] of Object.entries(dicts[lang])) {
+      if (typeof value !== "string") error(`${lang}: "${key}" is not a string`);
+      else if (value.trim() === "") error(`${lang}: "${key}" is empty`);
+    }
+  }
+  return all;
+}
+
+/* ---------- Scan HTML for used keys ---------- */
+function decodeEntities(s) {
+  return s
+    .replace(/&nbsp;/g, " ")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, "&");
+}
+
+const norm = (s) => s.replace(/\s+/g, " ").trim();
+
+function checkHtml(dicts, allKeys) {
+  const used = new Set();
+  const htmlFiles = fs.readdirSync(ROOT).filter((f) => f.endsWith(".html"));
+  const ru = dicts.ru || {};
+
+  for (const file of htmlFiles) {
+    const html = fs.readFileSync(path.join(ROOT, file), "utf8");
+
+    // data-i18n="key" ... >fallback</tag>
+    const textRe = /<([a-z][a-z0-9]*)\b[^>]*?\sdata-i18n="([^"]+)"[^>]*>([\s\S]*?)<\/\1>/gi;
+    let m;
+    while ((m = textRe.exec(html))) {
+      const key = m[2];
+      used.add(key);
+      if (!allKeys.has(key)) {
+        error(`${file}: data-i18n key "${key}" not found in dictionaries`);
+        continue;
+      }
+      const fallback = norm(decodeEntities(m[3]));
+      if (/<[a-z]/i.test(fallback)) {
+        error(`${file}: element with data-i18n="${key}" contains markup (would be overwritten)`);
+      } else if (ru[key] !== undefined && fallback !== norm(ru[key])) {
+        warn(`${file}: fallback for "${key}" differs from ru.js\n           html: ${fallback}\n           ru  : ${norm(ru[key])}`);
+      }
+    }
+
+    // data-i18n-attr="attr:key;attr:key"
+    const attrRe = /data-i18n-attr="([^"]+)"/g;
+    while ((m = attrRe.exec(html))) {
+      for (const pair of m[1].split(";")) {
+        const [attr, key] = pair.split(":").map((s) => (s || "").trim());
+        if (!attr || !key) {
+          error(`${file}: malformed data-i18n-attr "${m[1]}"`);
+          continue;
+        }
+        used.add(key);
+        if (!allKeys.has(key)) error(`${file}: data-i18n-attr key "${key}" not found in dictionaries`);
+      }
+    }
+  }
+
+  for (const key of allKeys) {
+    if (!used.has(key) && !JS_ONLY_KEYS.has(key)) warn(`key "${key}" is not used in any HTML file`);
+  }
+  return htmlFiles.length;
+}
+
+/* ---------- Run ---------- */
+console.log("Checking i18n dictionaries…");
+const dicts = loadDictionaries();
+const allKeys = checkDictionaries(dicts);
+const pages = checkHtml(dicts, allKeys);
+
+console.log(
+  `\n${Object.keys(dicts).length} dictionaries, ${allKeys.size} keys, ${pages} HTML files — ` +
+  `${errors} error(s), ${warnings} warning(s).`
+);
+if (errors > 0) {
+  console.error("i18n check FAILED");
+  process.exit(1);
+}
+console.log("i18n check passed");
