@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.about.title">Обо мне — Санжар Сапархан</title>
+  <meta name="description" content="Интересы, навыки, языки и внеучебная деятельность Санжара Сапархана." data-i18n-attr="content:meta.about.description">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111317" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/i18n/kk.js" defer></script>
+  <script src="assets/js/i18n/ru.js" defer></script>
+  <script src="assets/js/i18n/en.js" defer></script>
+  <script src="assets/js/i18n.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="common.skip">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Санжар Сапархан — на главную" data-i18n-attr="aria-label:common.brandLabel">
+        <span class="brand-mark" aria-hidden="true">SS</span>
+        <span class="brand-name" data-i18n="common.name">Санжар Сапархан</span>
+      </a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню" data-i18n-attr="aria-label:common.menuOpen">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Основная навигация" data-i18n-attr="aria-label:common.navLabel">
+        <ul class="nav-list">
+          <li><a href="index.html" data-i18n="nav.home">Главная</a></li>
+          <li><a href="education.html" data-i18n="nav.education">Образование</a></li>
+          <li><a href="projects.html" data-i18n="nav.projects">Проекты</a></li>
+          <li><a href="about.html" aria-current="page" data-i18n="nav.about">Обо мне</a></li>
+          <li><a href="contact.html" data-i18n="nav.contact">Контакты</a></li>
+        </ul>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Выбор языка" data-i18n-attr="aria-label:common.langLabel">
+        <button type="button" data-lang="kk" lang="kk" aria-pressed="false" title="Переключить на казахский" data-i18n-attr="title:common.langKk">KZ</button>
+        <button type="button" data-lang="ru" lang="ru" aria-pressed="true" title="Переключить на русский" data-i18n-attr="title:common.langRu">RU</button>
+        <button type="button" data-lang="en" lang="en" aria-pressed="false" title="Переключить на английский" data-i18n-attr="title:common.langEn">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+<div class="container">
+      <header class="page-head">
+        <h1 data-i18n="about.h1">Обо мне</h1>
+        <p class="lead" data-i18n="about.lead">Чем я интересуюсь, что умею и чем занимаюсь вне учёбы.</p>
+      </header>
+
+      <section class="section reveal" aria-labelledby="interests-title">
+        <h2 id="interests-title" class="section-title" data-i18n="about.interests.title">Интересы</h2>
+        <ul class="tag-list">
+          <li data-i18n="about.interests.ml">Машинное обучение и искусственный интеллект</li>
+          <li data-i18n="about.interests.web">Веб-разработка</li>
+          <li data-i18n="about.interests.auto">Автомеханика</li>
+        </ul>
+      </section>
+
+      <section class="section reveal" aria-labelledby="skills-title">
+        <h2 id="skills-title" class="section-title" data-i18n="about.skills.title">Навыки</h2>
+        <dl class="facts">
+              <div>
+                <dt data-i18n="about.skills.langs.label">Языки программирования</dt>
+                <dd data-i18n="about.skills.langs.value">Python, TypeScript, JavaScript, Java, SQL</dd>
+              </div>
+              <div>
+                <dt data-i18n="about.skills.front.label">Фронтенд</dt>
+                <dd data-i18n="about.skills.front.value">React, Next.js, Vite, Tailwind CSS, HTML, CSS</dd>
+              </div>
+              <div>
+                <dt data-i18n="about.skills.back.label">Бэкенд и данные</dt>
+                <dd data-i18n="about.skills.back.value">FastAPI, Flask, SQLAlchemy, PostgreSQL</dd>
+              </div>
+              <div>
+                <dt data-i18n="about.skills.tools.label">Инструменты</dt>
+                <dd data-i18n="about.skills.tools.value">Git, GitHub, Docker, Vercel</dd>
+              </div>
+              <div>
+                <dt data-i18n="about.skills.biz.label">Бизнес</dt>
+                <dd data-i18n="about.skills.biz.value">Продвижение в Instagram и TikTok, работа с маркетплейсами Kolesa.kz и OLX</dd>
+              </div>
+        </dl>
+      </section>
+
+      <section class="section reveal" aria-labelledby="languages-title">
+        <h2 id="languages-title" class="section-title" data-i18n="about.languages.title">Языки</h2>
+        <ul>
+          <li data-i18n="about.languages.kk">Казахский — свободно</li>
+          <li data-i18n="about.languages.ru">Русский — свободно</li>
+          <li data-i18n="about.languages.en">Английский — свободно</li>
+        </ul>
+      </section>
+
+      <section class="section reveal" aria-labelledby="extra-title">
+        <h2 id="extra-title" class="section-title" data-i18n="about.extra.title">Внеучебная деятельность</h2>
+        <ul>
+          <li data-i18n="about.extra.business">Развиваю онлайн-продажи авторазбора: сайт, соцсети и маркетплейсы.</li>
+          <li data-i18n="about.extra.projects">Вне учебной программы сам делаю собственные проекты — каталог Auto Razbor Zhomart и систему учёта продаж Autoparts Sales Tracker.</li>
+        </ul>
+        <p><a href="projects.html" data-i18n="about.extra.more">Подробнее на странице проектов</a></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        <span data-i18n="footer.rights">© 2026 Санжар Сапархан</span> ·
+        <span data-i18n="footer.note">Без cookies и аналитики.</span>
+        <a href="contact.html#privacy" data-i18n="footer.privacy">Приватность</a>
+      </p>
+      <ul class="footer-links" aria-label="Профессиональные профили" data-i18n-attr="aria-label:footer.linksLabel">
+        <li><a href="https://github.com/Sanzhar872" target="_blank" rel="noopener noreferrer" aria-label="GitHub (открывается в новой вкладке)" data-i18n-attr="aria-label:footer.githubLabel">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/%D1%81%D0%B0%D0%BD%D0%B6%D0%B0%D1%80-%D1%81%D0%B0%D0%BF%D0%B0%D1%80%D1%85%D0%B0%D0%BD-70a88b353/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (открывается в новой вкладке)" data-i18n-attr="aria-label:footer.linkedinLabel">LinkedIn</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
