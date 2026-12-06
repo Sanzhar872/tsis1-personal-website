@@ -3,9 +3,9 @@ Sanzhar Saparkhan, KBTU — Software Engineering (instructor Zhomart U. Aldamura
 
 Live site:        https://sanzhar-saparkhan.infinityfree.io
 Repository:       https://github.com/Sanzhar872/tsis1-personal-website (public)
-Final release:    git tag v1.0 -> commit 0e47d784f029bb82febaadb17e4aaf78cf9baf7c
-Deployed code:    commit 91e2a3e (site files in v1.0 are identical)
-Launch date:      06.12.2026 (first upload); fixed version re-uploaded 06.12.2026
+Final release:    git tag v1.1 -> commit 41be356824f9cb25c7b08223d9ad6aee853b2c65
+Deployed code:    commit 609ccec (site files in v1.1 are identical)
+Launch date:      06.12.2026 (first upload); v1.0 and v1.1 re-uploaded the same day
 Hosting:          InfinityFree free plan (Apache), shared SSL for *.infinityfree.io
 Built with:       Claude Code, Claude Opus 5.5 (claude-opus-5-5)
 
@@ -26,7 +26,7 @@ Suggested demo path (about 2 minutes):
   5. Press Tab on any page -> "Skip to content" link appears first; focus ring is always visible.
   6. Open /something-missing -> styled 404 page with a link home.
 
-Automated verification (final run 2026-12-06): 18/18 tests PASS (tests/e2e.py, results in tests/results/).
+Automated verification (final run 2026-12-06): 19/19 tests PASS (tests/e2e.py, results in tests/results/).
 Lighthouse (home page): mobile 99/100/100/100, desktop 100/100/100/100 (Performance/Accessibility/Best practices/SEO).
 
 Known limitations:

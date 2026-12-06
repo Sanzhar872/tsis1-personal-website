@@ -49,7 +49,7 @@ After every deployment, run the acceptance suite against the live site (see READ
 AXE_JS=... LIGHTHOUSE=... python tests/e2e.py https://sanzhar-saparkhan.infinityfree.io
 ```
 
-All 18 tests must be PASS. T10–T12 need the real Apache host, so they fail on a local static server. Never mark a failing or skipped test as passed: record the defect, fix it, re-deploy and re-run. Then check manually in a browser: switch languages on each page, use the 375 px mobile menu, navigate with Tab, and try both light and dark themes.
+All 19 tests must be PASS. T10–T12 need the real Apache host, so they fail on a local static server. Never mark a failing or skipped test as passed: record the defect, fix it, re-deploy and re-run. Then check manually in a browser: switch languages on each page, use the 375 px mobile menu, navigate with Tab, and try both light and dark themes.
 
 ## Acceptance criteria
 

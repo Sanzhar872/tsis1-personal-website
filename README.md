@@ -63,7 +63,7 @@ node tools/check-i18n.js
 
 ## Автотесты (задеплоенный сайт)
 
-`tests/e2e.py` — 18 приёмочных тестов по AC-01…AC-08 и NFR (Playwright + axe-core + Lighthouse). `tests/screenshots.py` — 36 скриншотов (6 страниц × kk/ru/en × 1440/375 px). Сайту эти инструменты не нужны, на хостинг они не загружаются.
+`tests/e2e.py` — 19 приёмочных тестов по AC-01…AC-08 и NFR (Playwright + axe-core + Lighthouse). `tests/screenshots.py` — 36 скриншотов (6 страниц × kk/ru/en × 1440/375 px). Сайту эти инструменты не нужны, на хостинг они не загружаются.
 
 ```bash
 pip install playwright && python -m playwright install chromium

@@ -376,7 +376,7 @@ B([
     "assets/css/style.css — all colours, spacing and fonts are CSS custom properties in :root; dark theme via prefers-color-scheme; animations disabled by prefers-reduced-motion.",
     "assets/js/main.js — burger menu (aria-expanded, Escape, focus return) and IntersectionObserver scroll reveal; loaded synchronously in <head> so the no-js → js class swap happens before first paint.",
     "assets/js/i18n.js + assets/js/i18n/{kk,ru,en}.js — language engine and dictionaries (146 keys each).",
-    ".htaccess — HTTPS redirect (proxy-aware), ErrorDocument 404, security headers incl. strict CSP, caching, compression, blocks access to docs/tools/*.md.",
+    ".htaccess — HTTPS redirect (proxy-aware), ErrorDocument 404, security headers incl. strict CSP, caching, compression, deny rules for repository/dev files.",
 ])
 H("3.5 Language switching mechanism", 2)
 B([
@@ -437,7 +437,7 @@ code("""/
 ├── assets/img/               favicon.svg, Sanzhik.jpg
 ├── tools/check-i18n.js       dictionary + HTML key validator (Node, no deps)
 ├── tools/build_report.py     builds this report
-├── tests/e2e.py              18 acceptance tests on the live site (Playwright)
+├── tests/e2e.py              19 acceptance tests on the live site (Playwright)
 ├── tests/screenshots.py      36 screenshots of the live site
 ├── tests/results/            JSON/MD results of every run, Lighthouse reports
 ├── docs/initial-prompt.md, worklog.md, diagrams/, screenshots/, hosting/, review/
@@ -587,7 +587,7 @@ B([
     "No inline JavaScript or event handlers (onclick) and no style attributes — required by the CSP and confirmed in practice by TH-01.",
     "i18n uses textContent / setAttribute only (no innerHTML) — dictionary text cannot inject markup.",
     "All external links: target=_blank + rel=noopener noreferrer (T14). No third-party requests, no site cookies, localStorage only 'lang' (T17).",
-    ".htaccess denies access to .git, docs/, tools/, README.md, AGENTS.md if they are uploaded by mistake; Options -Indexes.",
+    ".htaccess denies dot-files (.git*, .claude), tools/, docs/, tests/ and md/py/zip/mmd/json/docx/pdf files if they are uploaded by mistake (T19: the hosting answers with its own 403 page or resets /.git/ connections); .txt stays allowed so that /robots.txt is a normal 404 (D-03); Options -Indexes.",
     "No secrets in the repository; the hosting password was never handled by Claude and is redacted in screenshots.",
     "The hosts-file change (T8) is the same mechanism used by pharming malware; here it is legitimate, local to the author’s PC, verified via independent DNS 1.1.1.1 and temporary.",
 ])
