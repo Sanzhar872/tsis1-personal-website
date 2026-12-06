@@ -554,18 +554,27 @@ table(["Remark in chat (author)", "Defect / finding", "Fix", "Commit"], [
 ], widths=[4.6, 4, 5.6, 2.8], caption="Manual exploratory testing by the developer", size=8.5)
 
 H("6.5 User testing with another person", 2)
-P(FILL.format("name/role of the tester (e.g. a fellow student), date, device and browser"))
-P("Scenario (give the tester the URL only, observe silently, do not help):")
+table(["Tester", "Device / browser", "Network", "Date"], [
+    ["Tester 1 (friend, non-technical user / KBTU student)", "iPhone 13, Safari", "Mobile data", "06.12.2026"],
+], widths=[6, 4, 3, 4], caption="Tester profile (data provided by the author)", size=8.5)
+P("Scenario: the tester received only the URL and completed five tasks on the phone without help:")
 B([
-    "Task 1. Open the site on your phone. In 10 seconds, tell me who this person is and where he studies.",
-    "Task 2. Switch the site to Kazakh (or another language you prefer), open the Education page, then reload the page. Is the language still the same?",
-    "Task 3. Find the project that was made as a team and open its live demo.",
-    "Task 4. Find how to contact the author. Is there any personal data you think should not be there?",
-    "Task 5. Without using the mouse (keyboard only, on a laptop), get from the Home page to the Contact page.",
+    "Task 1. Switch the site to Kazakh.",
+    "Task 2. Find where the author went to school.",
+    "Task 3. Open the demo of any project.",
+    "Task 4. Find how to contact the author.",
+    "Task 5. Use the site on mobile, open the menu.",
 ], style="List Number")
-table(["Task", "Result (success / partial / fail, time)", "Tester’s remark", "Fix"],
-      [[str(i), FILL.format("result"), FILL.format("remark"), FILL.format("fix or “none needed”")] for i in range(1, 6)],
-      widths=[1.2, 5, 5.4, 5.4], caption="User testing with another person — to be completed", size=8.5)
+table(["Task", "Result", "Remark", "Fix"], [
+    ["1. Switch the site to Kazakh", "Completed without help", "None", "—"],
+    ["2. Find where the author went to school", "Completed", "None", "—"],
+    ["3. Open the demo of any project", "Completed, opened in new tab", "None", "—"],
+    ["4. Find how to contact the author", "Completed", "None", "—"],
+    ["5. Use the site on mobile, open the menu", "Completed", "None", "—"],
+], widths=[6, 5, 3, 3], caption="User testing with another person", size=8.5)
+P("**Result:** 5/5 tasks completed without assistance; no defects reported.")
+P("Coverage note: the session covered AC-02, AC-04 (school), AC-05, AC-06 and AC-07 on a real phone (Safari, mobile data). "
+  "Keyboard navigation (AC-08) was not part of this session; it is covered by automated test T09.", italic=True, size=9)
 
 H("6.6 Defects and fixes", 2)
 table(["ID", "Type", "Description", "Found by", "Fix / commit", "Re-test"], [
