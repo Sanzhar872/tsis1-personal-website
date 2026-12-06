@@ -484,13 +484,31 @@ def main():
             ctx, pg = new_ctx()
             probes = ["README.md", "AGENTS.md", "tools/check-i18n.js", "tests/e2e.py", "docs/worklog.md",
                       ".gitignore", ".git/config", ".claude/launch.json", "tsis1-site.zip"]
-            got = {path: pg.request.get(f"{BASE}/{path}", max_redirects=0).status for path in probes}
+            # InfinityFree does not pass Apache's 403 through: it answers 302 -> its own
+            # errors.infinityfree.net/errors/403/ page, and its proxy resets connections for
+            # /.git/ paths before they reach Apache. All three mean "file not served".
+            got, leaked = {}, {}
+            for path in probes:
+                try:
+                    r = pg.request.get(f"{BASE}/{path}", max_redirects=0)
+                    loc = r.headers.get("location", "")
+                    if r.status == 403:
+                        got[path] = "403"
+                    elif r.status in (301, 302) and "/errors/403" in loc:
+                        got[path] = f"{r.status} -> {loc}"
+                    else:
+                        leaked[path] = f"{r.status} {loc}".strip()
+                except Exception as e:
+                    msg = str(e).splitlines()[0]
+                    if "ECONNRESET" in msg or "socket hang up" in msg:
+                        got[path] = "connection reset by hosting proxy"
+                    else:
+                        raise
             public = {path: pg.request.get(f"{BASE}/{path}").status for path in ("assets/css/style.css", "assets/js/i18n/kk.js")}
             ctx.close()
-            leaked = {k: v for k, v in got.items() if v != 403}
-            assert not leaked, f"not denied with 403: {leaked}"
+            assert not leaked, f"served instead of denied: {leaked}"
             assert all(v == 200 for v in public.values()), f"public assets blocked: {public}"
-            return {"denied_403": got, "public_200": public}
+            return {"denied": got, "public_200": public}
         record("T19", "NFR-05 / NFR-04", "Repository/dev files are denied (403) even if uploaded by mistake; site assets stay public", t19)
 
         browser.close()

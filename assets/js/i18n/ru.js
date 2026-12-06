@@ -107,6 +107,7 @@ window.I18N.ru = {
   "proj.p3.name": "Cinema Web",
   "proj.p3.desc": "Веб-сервис для покупки билетов в кино.",
   "proj.p3.role": "Backend и фича «3D Hall» на фронтенде: перед покупкой билета пользователь видит экран в перспективе со своего места.",
+  "proj.p3.stack": "React, TypeScript, Vite, Three.js, FastAPI, SQLAlchemy, PostgreSQL (Supabase)",
   "proj.p3.demoLabel": "Открыть демо Cinema Web в новой вкладке",
   "exp.title": "Опыт работы",
   "exp.role": "Авторазбор Zhomart — онлайн-продажи и автоматизация",

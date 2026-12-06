@@ -8,6 +8,7 @@ Facts only: anything not verified is marked [ЗАПОЛНИТЬ: ...] for the au
 """
 import json
 import pathlib
+import re
 import struct
 import subprocess
 
@@ -26,7 +27,9 @@ URL = "https://sanzhar-saparkhan.infinityfree.io"
 REPO = "https://github.com/Sanzhar872/tsis1-personal-website"
 FILL = "[ЗАПОЛНИТЬ: {}]"
 
-final = json.loads((RES / "e2e-results-run3-final.json").read_text(encoding="utf-8"))
+final = json.loads((RES / "e2e-results-final.json").read_text(encoding="utf-8"))
+run3 = json.loads((RES / "e2e-results-run3-final.json").read_text(encoding="utf-8"))
+run4 = json.loads((RES / "e2e-results-run4.json").read_text(encoding="utf-8"))
 run1 = json.loads((RES / "e2e-results-run1.json").read_text(encoding="utf-8"))
 run2 = json.loads((RES / "e2e-results-run2.json").read_text(encoding="utf-8"))
 review = json.loads((DOCS / "review" / "agentic-review.json").read_text(encoding="utf-8"))
@@ -37,10 +40,11 @@ def git(*args):
     return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, encoding="utf-8").stdout.strip()
 
 
-TAG = "v1.0"
+TAG = "v1.1"
 TAG_COMMIT = git("rev-list", "-n", "1", TAG) or FILL.format("tag v1.0 commit")
 TAG_SHORT = TAG_COMMIT[:7]
-SITE_COMMIT = "91e2a3e"  # last commit that changed deployed files (verified: git diff 91e2a3e v1.0 -- *.html assets .htaccess is empty)
+SITE_COMMIT = git("log", "-1", "--format=%h", TAG, "--", "*.html", ".htaccess", "assets")  # last commit that changed deployed files
+HOSTING_USER_RE = r"if0_\d+"  # hosting username pattern: removed from the report at the author's request
 
 doc = Document()
 
@@ -244,7 +248,7 @@ B([
 H("1.3 Risks (planning stage)", 2)
 table(["Risk", "Likelihood", "Impact", "Mitigation"], [
     ["AI invents biography facts", "Medium", "High", "Strict fact list in the prompt; clarifying questions; AGENTS.md rule “do not invent facts”"],
-    ["Inaccurate Kazakh translation", "Medium", "Medium", "List of uncertain phrases for the author; native check " + FILL.format("result of native-speaker check")],
+    ["Inaccurate Kazakh translation", "Medium", "Medium", "List of uncertain phrases for the author; checked by the author (native Kazakh speaker): translations are accurate"],
     ["Free hosting limitations (bot check, DNS, header support)", "High", "Medium", "Test on the live site with a real browser (Playwright); hosts-file workaround documented in T8"],
     ["Oversharing personal data", "Low", "High", "Public/private/omitted table (T2), automated test T08"],
     ["Accessibility regressions", "Medium", "Medium", "axe-core + Lighthouse in the E2E suite (T15, T16, T18)"],
@@ -271,7 +275,7 @@ table(["ID", "Requirement", "Status / evidence"], [
     ["NFR-04", "Privacy: no identifiers, grades, business finances", "Done — T08, T17; T2 table"],
     ["NFR-05", "Security: no secrets, no inline handlers, HTTPS redirect, ErrorDocument 404, headers", "Done — T10, T11, T12, T14"],
     ["NFR-06", "Maintainability: i18n dictionaries, CSS variables, structure, English comments", "Done — tools/check-i18n.js (146 keys, 0 errors), AGENTS.md"],
-    ["NFR-07", "Latest Chrome, Firefox, Safari, Edge", "Partly verified — automated tests run in Chromium only; " + FILL.format("manual check in Firefox / Safari / Edge")],
+    ["NFR-07", "Latest Chrome, Firefox, Safari, Edge", "Automated tests: Chromium. Manual check by the author: Safari (mobile) and Edge — everything works. Firefox: " + FILL.format("not checked yet (optional)")],
 ], widths=[1.6, 7.4, 8], caption="Non-functional requirements")
 H("1.6 User stories and acceptance criteria", 2)
 table(["US", "User story", "Acceptance criterion"], [
@@ -298,11 +302,12 @@ table(["#", "Backlog item", "Priority (MoSCoW)", "Iteration", "Commit(s)"], [
     ["8", "Clickable university/school cards (stretched link)", "Could", "2", "ad4ee6c"],
     ["9", "Consistent Kazakh wording; remove redundant home link", "Could", "2", "45a99fb, aaf545b"],
     ["10", "Deployment to InfinityFree", "Must", "2", "(manual, see T8)"],
-    ["11", "E2E tests, screenshots, accessibility fixes found by axe", "Must", "2", "91e2a3e, " + TAG_SHORT],
+    ["11", "E2E tests, screenshots, accessibility fixes found by axe", "Must", "2", "91e2a3e, 0e47d78 (tag v1.0)"],
+    ["12", "Agentic-review fixes R-01, R-04…R-09 (cookie wording, headings, deny rules, CSS, layout check, Cinema Web stack)", "Should", "2", "bfff8ab, " + SITE_COMMIT],
 ], widths=[0.7, 7, 2.6, 1.7, 5], caption="Prioritised backlog")
 B([
     "**Iteration 1 (06.12.2026, 04:06–04:23)** — build the whole site from the specification; self-check in a browser (language switching, 375/320 px, menu, skip link, dark theme, check-i18n). Self-review found 4 issues before the first browser run (subject names not translated, Tab order in the mobile header, language-button names, no-js menu flash) — see T4.",
-    "**Iteration 2 (06.12.2026, 05:07–07:16)** — author’s review of the content in the chat (photo, Cinema Web label, Web Development description, skills, clickable cards, Kazakh wording, removed link), deployment by the author, automated testing on the live site, two accessibility defects fixed and re-deployed, final run 18/18 PASS.",
+    "**Iteration 2 (06.12.2026, 05:07–07:16)** — author’s review of the content in the chat (photo, Cinema Web label, Web Development description, skills, clickable cards, Kazakh wording, removed link), deployment by the author, automated testing on the live site, two accessibility defects fixed and re-deployed (v1.0, 18/18 PASS), agentic code review and its fixes re-deployed as v1.1 (final run {}).".format(f"{final['summary']['PASS']}/{len(final['results'])} PASS"),
 ])
 page_break()
 
@@ -317,7 +322,7 @@ table(["Content item", "Page", "kk", "ru", "en", "Source"], [
     ["University card + link kbtu.edu.kz", "education", "✓", "✓", "✓", "Spec + author in chat (URL)"],
     ["School No. 125 card + link", "education", "✓", "✓", "✓", "Spec + author in chat (URL)"],
     ["5 course names + one-line descriptions", "education", "✓", "✓", "✓", "Names: spec; descriptions: generic, written by Claude; Web Development corrected by author (Angular, Django)"],
-    ["3 project cards (role, stack, demo)", "projects", "✓", "✓", "✓", "Spec; stack from author’s public GitHub repos (author’s decision); Cinema Web label from author"],
+    ["3 project cards (role, stack, demo)", "projects", "✓", "✓", "✓", "Spec; stack from the author’s public GitHub repos (author’s decision) and, for Cinema Web, from the team repository supplied by the author; Cinema Web label from the author"],
     ["Work experience (auto parts yard)", "projects", "✓", "✓", "✓", "Specification (growth worded as estimate, shipment mentioned)"],
     ["Interests, languages", "about", "✓", "✓", "✓", "Specification"],
     ["Skills", "about", "✓", "✓", "✓", "Derived from GitHub repos + Angular/Django added by author"],
@@ -337,13 +342,13 @@ table(["Information", "Decision", "Reason"], [
     ["Student ID, grades, documents", "Omitted", "Spec: not published (T05 checks for grade-like text)"],
     ["Revenue / financial data of the business", "Omitted", "Spec: not published"],
     ["Hosting account password", "Private", "Redacted in the author’s screenshots; never in the repository"],
-    ["Hosting username (if0_…)", "Appears in the author’s hosting report", "Not a secret on its own, but " + FILL.format("decide whether to keep it in the public report")],
+    ["Hosting account username", "Removed", "Author’s decision: removed from the report text and redacted in the screenshot"],
 ], widths=[5, 4, 8], caption="Public, private and omitted information")
 H("2.3 Risk assessment", 2)
 table(["Risk", "Assessment and mitigation"], [
     ["Oversharing", "Only professional channels; no phone/address/e-mail (automated check). The photo and full name are public by the author’s choice. The repository is public — it contains the photo, the worklog and the original prompt; no secrets (checked)."],
     ["Copyright", "All code written for this project (MIT). Photo belongs to the author. No third-party images, icons or fonts (system fonts, CSS/SVG icons). Course names are factual titles. Screenshots of InfinityFree panels are used for documentation."],
-    ["False or inflated claims", "Sales growth is explicitly an estimate (“по моей оценке”, “~50–80%”) and mentions the new shipment. Course descriptions are generic course content — " + FILL.format("check against the real syllabi") + ". Stack and skills come from the author’s public repositories."],
+    ["False or inflated claims", "Sales growth is explicitly an estimate (“по моей оценке”, “~50–80%”) and mentions the new shipment. Course descriptions were compared with the syllabi by the author (a brief check): the text covers the syllabus content. Stack and skills come from the author’s public repositories and the team repository of Cinema Web."],
     ["Bias of generated text", "Self-presentation text was drafted by an AI and may sound more promotional or more fluent than the author’s own voice; Kazakh text may contain unnatural phrasing (list in T5). The author reviewed and corrected content in iteration 2."],
     ["Account security", "InfinityFree login via the author’s GitHub (OAuth) performed by the author himself; Claude never typed credentials. Hosting password generated by InfinityFree and redacted in screenshots. hosts-file change is local, temporary and documented. No API keys or tokens in the repo."],
 ], widths=[3.5, 13.5], caption="Risk assessment")
@@ -474,7 +479,7 @@ B([
 ])
 P("Changes made after the author’s review: all new-tab labels unified to “жаңа бетте ашылады” (author’s choice), "
   "Demo labels rewritten to “<Project> — демо (жаңа бетте ашылады)” (accessibility fix D-02).")
-P("Result of native-speaker check: " + FILL.format("who checked the Kazakh text and what was changed"))
+P("Result of the native-speaker check: the author, a native Kazakh speaker, reviewed all Kazakh texts and confirmed that the translation is accurate and natural; no further changes were needed.")
 page_break()
 
 # ================================================================== T6
@@ -484,7 +489,7 @@ trace = [
     ("AC-01", "T01"), ("AC-02", "T02"), ("AC-03", "T03, T04"), ("AC-04", "T05"), ("AC-05", "T06"),
     ("AC-06", "T07"), ("AC-07", "T08"), ("AC-08", "T09"),
     ("FR-10", "T10"), ("NFR-01", "T07"), ("NFR-02", "T09, T15, T16, T18"), ("NFR-03", "T17, T18"),
-    ("NFR-04", "T08, T17"), ("NFR-05", "T10, T11, T12, T14"), ("UTF-8 / kk", "T13"),
+    ("NFR-04", "T08, T17, T19"), ("NFR-05", "T10, T11, T12, T14, T19"), ("UTF-8 / kk", "T13"),
 ]
 rows = []
 for req, tests in trace:
@@ -495,7 +500,7 @@ table(["Requirement", "Test(s)", "What is checked", "Result"], rows, widths=[2, 
       caption=f"Traceability (final run {final['started']} on {final['base_url']})", size=8.5)
 
 H("6.2 Automated tests (tests/e2e.py)", 2)
-P("18 end-to-end tests run with Playwright (Chromium) against the deployed site, plus axe-core and Lighthouse. "
+P(f"{len(final['results'])} end-to-end tests run with Playwright (Chromium) against the deployed site, plus axe-core and Lighthouse. "
   "The InfinityFree JavaScript bot check (?i=1) blocks curl, so headers, redirect and 404 are measured in a real browser. "
   "Every result and its evidence is written to tests/results/*.json — nothing is hard-coded.")
 
@@ -509,15 +514,19 @@ def short(ev):
 
 table(["ID", "Req.", "Test", "Result", "Evidence (abridged)"],
       [[r["id"], r["ref"], r["title"], r["status"], short(r["evidence"])] for r in final["results"]],
-      widths=[1, 2, 5, 1.4, 7.6], caption="Final automated test run (run 3)", size=7.5)
+      widths=[1, 2, 5, 1.4, 7.6], caption="Final automated test run (run 5, v1.1)", size=7.5)
 H("6.3 Test runs history", 2)
 table(["Run", "Time", "PASS", "FAIL", "What happened"], [
     ["1", run1["started"], run1["summary"]["PASS"], run1["summary"]["FAIL"],
      "T15/T16 failed with an infrastructure error: the site’s CSP (script-src 'self') blocked the inline axe-core script injected by Playwright. Proves the CSP works on the hosting. Fix TH-01: bypass_csp=True for the test browser only."],
     ["2", run2["started"], run2["summary"]["PASS"], run2["summary"]["FAIL"],
      "T15 failed: 18 × axe label-content-name-mismatch (serious) on .brand → defect D-01. While fixing, a local axe run found D-02. Fixed in 91e2a3e; author re-uploaded 10 files."],
-    ["3 (final)", final["started"], final["summary"]["PASS"], final["summary"]["FAIL"],
-     "All 18 tests pass on the live site. T09 extended (TH-02) to walk the full Tab order from the top of the page (16 focusable elements)."],
+    ["3 (v1.0)", run3["started"], run3["summary"]["PASS"], run3["summary"]["FAIL"],
+     "All 18 tests pass on the live site. T09 extended (TH-02) to walk the full Tab order from the top of the page (16 focusable elements). Tag v1.0."],
+    ["4 (v1.1)", run4["started"], run4["summary"]["PASS"], run4["summary"]["FAIL"],
+     "After re-upload of the review fixes: new test T19 failed with ECONNRESET on /.git/config. Investigation: Apache returns 403, but InfinityFree replaces it with 302 → errors.infinityfree.net/errors/403/ and its proxy resets /.git/ requests. No file was served — the test’s assumption was wrong (TH-03)."],
+    ["5 (final, v1.1)", final["started"], final["summary"]["PASS"], final["summary"]["FAIL"],
+     "After TH-03 and the Cinema Web stack (R-01) were deployed: all tests pass on the live site."],
 ], widths=[1.5, 3.2, 1.2, 1.2, 9.9], caption="Test runs", size=8.5)
 lh = T["T18"]["evidence"]
 table(["Lighthouse (live home page)", "Performance", "Accessibility", "Best practices", "SEO", "LCP", "CLS"], [
@@ -536,6 +545,8 @@ table(["Remark in chat (author)", "Defect / finding", "Fix", "Commit"], [
     ["“Сделай карточки университета и школы … кликабельными”", "Usability: no links to the institutions", "Stretched links, focus ring around whole card, translated aria-labels; verified in browser", "ad4ee6c"],
     ["“Да, «бетте»” (answer to Claude’s question)", "Inconsistent Kazakh wording “қойындыда” vs “бетте”", "All 7 labels unified to “жаңа бетте”", "45a99fb"],
     ["Author removed the “Подробнее о проектах и опыте” link in index.html; “Да, удали”", "Leftover empty <p> and unused key home.more (check-i18n warning)", "Removed from HTML and dictionaries", "aaf545b"],
+    ["Author’s manual check on Safari (mobile) and Edge", "No defects — everything works", "—", "—"],
+    ["“T2.2 лучше убрать” (hosting username in the report)", "Privacy: hosting account username shown in the author’s report", "Removed from the report text; username redacted in the screenshot", "v1.1 docs"],
     ["Hosting report: http gave 502, DNS returned an old IP (docs/hosting)", "Hosting/DNS problem, not a site defect", "hosts-file entry on the author’s PC (temporary); HTTPS works; T11 now shows http → 301 → https", "— (see T8)"],
 ], widths=[4.6, 4, 5.6, 2.8], caption="Manual exploratory testing by the developer", size=8.5)
 
@@ -559,6 +570,8 @@ table(["ID", "Type", "Description", "Found by", "Fix / commit", "Re-test"], [
     ["D-02", "Accessibility (WCAG 2.5.3)", "Kazakh Demo button labels “… демосын …” did not contain the visible word “Демо”", "Local axe run after D-01", "Labels rewritten — 91e2a3e", "T15 PASS (run 3)"],
     ["TH-01", "Test harness", "axe could not be injected: blocked by the site’s CSP", "E2E run 1", "bypass_csp in test browser only", "T15/T16 executed"],
     ["TH-02", "Test harness (coverage)", "Focus test only covered elements after <main> (6 of 16)", "Claude reviewing evidence of run 3", "Walk full Tab order from page top", "T09 PASS, 16 elements"],
+    ["TH-03", "Test harness (hosting behaviour)", "T19 expected a plain 403; InfinityFree answers 302 → its own 403 page and resets /.git/ connections", "E2E run 4", "Test accepts 403, 302 to /errors/403 and proxy reset; raw responses recorded", "T19 PASS (run 5)"],
+    ["R-01…R-09", "Review findings", "Agentic review (T7.3): cookie wording, headings, deny rules, CSS, layout drift, Cinema Web stack", "Sub-agent review", "bfff8ab, " + SITE_COMMIT, "Run 5"],
     ["B-1…B-4", "Self-review", "See Table in T4.4 (#1–#4)", "Claude self-review", "Fixed before first commit", "Browser check"],
 ], widths=[1.3, 2.4, 5.4, 2.4, 3.5, 2], caption="Defects", size=8)
 
@@ -610,11 +623,12 @@ table(["Item", "Value"], [
     ["Repository", REPO],
     ["Final release", f"git tag {TAG} → commit {TAG_COMMIT}"],
     ["Deployed site code", f"commit {SITE_COMMIT} (site files identical in {TAG})"],
-    ["Launch date", "06.12.2026 (first upload); fixed version re-uploaded 06.12.2026 after D-01/D-02"],
+    ["Launch date", "06.12.2026 (first upload); re-uploaded the same day after D-01/D-02 (v1.0) and after the review fixes (v1.1)"],
     ["Deployment method", "zip with *.html, .htaccess, assets/ → File Manager → Upload & Unzip into htdocs (by the author)"],
 ], widths=[4, 13], caption="Deployment summary")
-P("The two subsections below are the author’s own deployment reports (docs/hosting/), reproduced unchanged "
-  "(they were already written in English) with all their screenshots.")
+P("The two subsections below are the author’s own deployment reports (docs/hosting/), reproduced without changes "
+  "(they were already written in English) with all their screenshots — except that, at the author’s request, the hosting "
+  "account username was removed from the text and redacted in the screenshot.")
 
 
 def embed_author_report(path, img_prefix):
@@ -632,7 +646,7 @@ def embed_author_report(path, img_prefix):
                     f = next(DOCS.joinpath("hosting/img").glob(f"{img_prefix}-{n:02d}.*"))
                     figure(f, f"Author’s screenshot ({path.name}, image {n})", max_w=15, max_h=12)
                 continue
-            text = p.text.strip()
+            text = re.sub(HOSTING_USER_RE, "[removed]", p.text).strip()
             if not text:
                 continue
             sname = p.style.name
@@ -644,8 +658,8 @@ def embed_author_report(path, img_prefix):
                                   "Add-Content", "Get-Content")):
                 code(text, 8.5)
             else:
-                for line in p.text.split("\n"):
-                    if line.strip():
+                for line in text.split("\n"):
+                    if line.strip() and not line.strip().startswith("Hosting username"):
                         P(line.strip())
         elif tag == "tbl":
             tb = _docx.table.Table(child, src)

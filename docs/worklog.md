@@ -117,3 +117,17 @@
 - **R-09:** удалён неиспользуемый `.visually-hidden`; у `.avatar` убраны свойства от заглушки с инициалами (градиент, font-size, letter-spacing, grid); фон `--bg-soft` виден только пока фото грузится. Раздел README про аватар переписан под фото.
 - **R-08:** `check-i18n.js` теперь проверяет, что skip-link, шапка и подвал одинаковы на всех страницах (без учёта `aria-current` и префикса `/` у 404) и что в шапке ровно один `aria-current` (у 404 — ноль). Негативный тест: испорченный подвал на about.html → «footer differs from index.html», check FAILED.
 - Локальная проверка: check-i18n — 147 ключей, 0 ошибок; axe — 0 нарушений (6 страниц × 3 языка × 1440/320 px).
+
+### 15. v1.1 — прогон 4, R-01, ответы автора
+- **Прогон 4** (после перезаливки v1.1, `e2e-results-run4.json`): 18 PASS, 1 FAIL — новый T19. **TH-03:** тест ждал от Apache «чистый» 403, но хостинг ведёт себя иначе:
+  - `README.md`, `tools/…`, `tests/…`, `.gitignore`, `.claude/…`, `*.zip` → 302 на `errors.infinityfree.net/errors/403/`, а сама страница отдаёт 403 Forbidden;
+  - `/.git/…` → прокси InfinityFree обрывает соединение (ECONNRESET / ERR_EMPTY_RESPONSE);
+  - `assets/css/style.css` → 200.
+
+  Ни один запрещённый файл не отдан, правило работает. Исправлен тест: «запрещено» = 403, 302 на страницу 403 хостинга или обрыв соединения прокси; сырые ответы пишутся в доказательства.
+- **R-01:** автор дал репозиторий команды (github.com/sawayaka143/cinema-ticketing-system). Стек из `frontend/package.json` и `backend/requirements.txt`: React, TypeScript, Vite, Three.js, FastAPI, SQLAlchemy, PostgreSQL (Supabase). README репозитория подтверждает роль автора (backend lead, 3D IMAX hall viewer). Добавлен ключ `proj.p3.stack` в kk/ru/en и строка «Стек» в карточку Cinema Web.
+- **Ответы автора для отчёта:**
+  - T1.3 и T5.1: автор — носитель казахского — проверил все тексты, перевод точный.
+  - NFR-07: Safari (mobile) и Edge — всё работает; Firefox не проверялся.
+  - T2.3: описания предметов сверены с силлабусом (поверхностно), текст его покрывает.
+  - T2.2: логин хостинга убрать — удалён из текста отчёта и закрашен на скриншоте `docs/hosting/img/hosting-04.jpg`.

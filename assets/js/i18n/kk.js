@@ -107,6 +107,7 @@ window.I18N.kk = {
   "proj.p3.name": "Cinema Web",
   "proj.p3.desc": "Кинобилет сатып алуға арналған веб-сервис.",
   "proj.p3.role": "Backend және фронтендтегі «3D Hall» функциясы: билет сатып алмас бұрын пайдаланушы экранды өз орнынан перспективада көреді.",
+  "proj.p3.stack": "React, TypeScript, Vite, Three.js, FastAPI, SQLAlchemy, PostgreSQL (Supabase)",
   "proj.p3.demoLabel": "Cinema Web — демо (жаңа бетте ашылады)",
   "exp.title": "Жұмыс тәжірибесі",
   "exp.role": "Zhomart авторазборы — онлайн-сату және автоматтандыру",

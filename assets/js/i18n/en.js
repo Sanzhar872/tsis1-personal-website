@@ -107,6 +107,7 @@ window.I18N.en = {
   "proj.p3.name": "Cinema Web",
   "proj.p3.desc": "A web service for buying cinema tickets.",
   "proj.p3.role": "Backend and the “3D Hall” front-end feature: before buying a ticket, users see the screen in perspective from their own seat.",
+  "proj.p3.stack": "React, TypeScript, Vite, Three.js, FastAPI, SQLAlchemy, PostgreSQL (Supabase)",
   "proj.p3.demoLabel": "Open the Cinema Web demo in a new tab",
   "exp.title": "Work experience",
   "exp.role": "Zhomart auto parts yard — online sales and automation",

@@ -35,9 +35,8 @@ Known limitations:
   - The subdomain was created on 06.12.2026; some ISPs may still cache an old DNS answer for up to ~72 hours.
     If the site does not open, try another network (e.g. mobile data) or a public DNS (1.1.1.1).
   - Free hosting: no SLA; a 502 error was seen once over plain http during DNS propagation.
-  - Cinema Web card has no "Stack" row: the team repository is not in the author's account, so the stack was not invented.
-  - Automated tests ran in Chromium only; Firefox / Safari / Edge were not verified automatically.
-  - Planned for v1.1 (agentic review): footer wording about cookies, heading for the contact links section,
-    aria-labelledby on education sections, stricter .htaccess deny rules, CSS clean-up.
+  - Automated tests ran in Chromium; the author checked Safari (mobile) and Edge manually. Firefox was not checked.
+  - Blocked files (README, tools/, .git ...) are refused, but InfinityFree shows its own 403 page (302 redirect)
+    instead of Apache's 403, and resets connections to /.git/ paths.
 
 No passwords or credentials are included in this file or in the repository.
