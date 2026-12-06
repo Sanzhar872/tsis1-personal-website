@@ -4,6 +4,7 @@ Usage: python tools/build_evidence.py
 Prompts and replies below are copied verbatim from the session on 2026-12-06 (the final text reply
 of each turn; tool calls are summarised separately under "Actions", they are not part of the reply).
 """
+import json
 import pathlib
 
 from docx import Document
@@ -143,6 +144,8 @@ EXCHANGES = [
 
 
 def main():
+    evals_file = ROOT / "docs" / "evidence" / "author-evaluations.json"
+    evals = json.loads(evals_file.read_text(encoding="utf-8")) if evals_file.exists() else []
     doc = Document()
     st = doc.styles["Normal"]
     st.font.name = "Calibri"
@@ -201,8 +204,11 @@ def main():
         doc.add_paragraph(ex["actions"])
         label("Author’s evaluation:")
         p = doc.add_paragraph()
-        rr = p.add_run(FILL.format("оценка автора: полезность 1–5, что было верно/неверно, что пришлось исправлять вручную"))
-        rr.font.highlight_color = 7
+        if i <= len(evals):
+            p.add_run(evals[i - 1])
+        else:
+            rr = p.add_run(FILL.format("оценка автора: полезность 1–5, что было верно/неверно, что пришлось исправлять вручную"))
+            rr.font.highlight_color = 7
 
     out = ROOT / "docs" / "03_AI_Evidence.docx"
     doc.save(out)

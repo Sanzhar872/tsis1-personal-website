@@ -687,8 +687,10 @@ page_break()
 
 # ================================================================== Reflection
 H("Reflection", 1)
-P(FILL.format("personal reflection, 400–600 words: what you learned about requirements, working with an AI agent, "
-              "testing on real hosting, what you would do differently"))
+for para in (DOCS / "reflection.md").read_text(encoding="utf-8").split("\n\n"):
+    if para.strip():
+        P(para.strip())
+P("— Sanzhar Saparkhan (author’s own text, docs/reflection.md)", italic=True, size=9)
 page_break()
 
 # ================================================================== Appendix A
