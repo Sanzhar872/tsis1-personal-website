@@ -276,7 +276,7 @@ table(["ID", "Requirement", "Status / evidence"], [
     ["NFR-04", "Privacy: no identifiers, grades, business finances", "Done — T08, T17; T2 table"],
     ["NFR-05", "Security: no secrets, no inline handlers, HTTPS redirect, ErrorDocument 404, headers", "Done — T10, T11, T12, T14"],
     ["NFR-06", "Maintainability: i18n dictionaries, CSS variables, structure, English comments", "Done — tools/check-i18n.js (146 keys, 0 errors), AGENTS.md"],
-    ["NFR-07", "Latest Chrome, Firefox, Safari, Edge", "Automated tests: Chromium. Manual check by the author: Safari (mobile) and Edge — everything works. Firefox: " + FILL.format("not checked yet (optional)")],
+    ["NFR-07", "Latest Chrome, Firefox, Safari, Edge", "Automated tests: Chromium. Manual check by the author: Safari (mobile) and Edge — everything works. Firefox: not checked"],
 ], widths=[1.6, 7.4, 8], caption="Non-functional requirements")
 H("1.6 User stories and acceptance criteria", 2)
 table(["US", "User story", "Acceptance criterion"], [
