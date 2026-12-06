@@ -7,3 +7,6 @@ desktop.ini
 
 # Local Claude Code settings (launch.json for the local preview server is kept)
 .claude/settings.local.json
+
+# Deployment archive (built locally for upload to InfinityFree htdocs)
+*.zip
