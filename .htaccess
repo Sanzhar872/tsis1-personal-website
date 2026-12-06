@@ -43,7 +43,10 @@ ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
   RewriteRule (^|/)\.(git|claude) - [F,L]
   RewriteRule ^(tools|docs|tests)(/|$) - [F,L]
-  RewriteRule \.(md|py|zip|mmd|json|docx|pdf|txt)$ - [F,L]
+  # txt is NOT blocked: /robots.txt must stay a normal 404, otherwise crawlers and
+  # Lighthouse get the hosting 403 page instead (defect D-03). Text files in docs/ and
+  # tests/ are already covered by the folder rule above.
+  RewriteRule \.(md|py|zip|mmd|json|docx|pdf)$ - [F,L]
 </IfModule>
 
 # --- Caching ---------------------------------------------------------------

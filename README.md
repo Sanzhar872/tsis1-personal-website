@@ -84,7 +84,7 @@ python tests/screenshots.py [base_url]
 2. В панели включить бесплатный SSL-сертификат и дождаться, пока он заработает. Пока HTTPS не готов, редирект из `.htaccess` будет вести на неработающий адрес.
 3. Открыть **File Manager** (или подключиться по FTP, например через FileZilla) и перейти в папку `htdocs`.
 4. Удалить из `htdocs` стандартный `index2.html` / `default.php`, если он есть.
-5. Загрузить в `htdocs` **содержимое** проекта: `index.html`, `education.html`, `projects.html`, `about.html`, `contact.html`, `404.html`, `.htaccess` и папку `assets/`. Папки `docs/`, `tools/`, `tests/`, `.git/`, `.claude/` и файлы `*.md` загружать не нужно. Если они всё же попадут на сервер, `.htaccess` отдаст на них 403: запрещены dot-файлы `.git*` и `.claude`, папки `tools/`, `docs/`, `tests/` и расширения `md`, `py`, `zip`, `mmd`, `json`, `docx`, `pdf`, `txt` (проверяется тестом T19).
+5. Загрузить в `htdocs` **содержимое** проекта: `index.html`, `education.html`, `projects.html`, `about.html`, `contact.html`, `404.html`, `.htaccess` и папку `assets/`. Папки `docs/`, `tools/`, `tests/`, `.git/`, `.claude/` и файлы `*.md` загружать не нужно. Если они всё же попадут на сервер, `.htaccess` отдаст на них 403: запрещены dot-файлы `.git*` и `.claude`, папки `tools/`, `docs/`, `tests/` и расширения `md`, `py`, `zip`, `mmd`, `json`, `docx`, `pdf` (проверяется тестом T19). `.txt` не запрещён, чтобы `/robots.txt` оставался обычной 404.
 6. Проверить: `http://…` перенаправляет на `https://…`, несуществующий адрес показывает нашу 404, переключатель языков работает.
 
 > InfinityFree при первом визите может показать проверку браузера с технической cookie `__test`. Это механизм хостинга, а не сайта; он упомянут в privacy statement.

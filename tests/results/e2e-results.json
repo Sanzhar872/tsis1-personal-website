@@ -1,10 +1,10 @@
 {
   "base_url": "https://sanzhar-saparkhan.infinityfree.io",
-  "started": "2026-12-06T08:21:19",
-  "finished": "2026-12-06T08:23:23",
+  "started": "2026-12-06T08:31:20",
+  "finished": "2026-12-06T08:33:16",
   "summary": {
-    "PASS": 18,
-    "FAIL": 1,
+    "PASS": 19,
+    "FAIL": 0,
     "SKIPPED": 0
   },
   "results": [
@@ -47,7 +47,7 @@
           "title": "Білім — Санжар Сапархан"
         },
         "projects.html": {
-          "translated_nodes": 57,
+          "translated_nodes": 59,
           "title": "Жобалар мен тәжірибе — Санжар Сапархан"
         },
         "about.html": {
@@ -290,7 +290,7 @@
       "title": "Home page < 500 KB, no third-party requests, only 'lang' in localStorage, no site cookies",
       "status": "PASS",
       "evidence": {
-        "home_page_bytes_uncompressed": 98133,
+        "home_page_bytes_uncompressed": 98433,
         "third_party_requests": 0,
         "localStorage_keys": [
           "lang"
@@ -313,7 +313,7 @@
           "accessibility": 100,
           "best-practices": 100,
           "seo": 92,
-          "LCP_ms": 1855,
+          "LCP_ms": 1806,
           "CLS": 0
         },
         "desktop": {
@@ -322,7 +322,7 @@
           "accessibility": 100,
           "best-practices": 100,
           "seo": 92,
-          "LCP_ms": 530,
+          "LCP_ms": 467,
           "CLS": 0
         }
       }
@@ -331,8 +331,24 @@
       "id": "T19",
       "ref": "NFR-05 / NFR-04",
       "title": "Repository/dev files are denied (403) even if uploaded by mistake; site assets stay public",
-      "status": "FAIL",
-      "evidence": "ERROR: playwright._impl._errors.Error: APIRequestContext.get: socket hang up (ECONNRESET)\nCall log:\n  - → GET https://sanzhar-saparkhan.infinityfree.io/.git/config\n    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36\n    - accept: */*\n    - accept-encoding: gzip,deflate,br\n    - cookie: __test=dd45adc89700874923e1b187ee01ab1e"
+      "status": "PASS",
+      "evidence": {
+        "denied": {
+          "README.md": "302 -> https://errors.infinityfree.net/errors/403/",
+          "AGENTS.md": "302 -> https://errors.infinityfree.net/errors/403/",
+          "tools/check-i18n.js": "302 -> https://errors.infinityfree.net/errors/403/",
+          "tests/e2e.py": "302 -> https://errors.infinityfree.net/errors/403/",
+          "docs/worklog.md": "302 -> https://errors.infinityfree.net/errors/403/",
+          ".gitignore": "302 -> https://errors.infinityfree.net/errors/403/",
+          ".git/config": "connection reset by hosting proxy",
+          ".claude/launch.json": "302 -> https://errors.infinityfree.net/errors/403/",
+          "tsis1-site.zip": "302 -> https://errors.infinityfree.net/errors/403/"
+        },
+        "public_200": {
+          "assets/css/style.css": 200,
+          "assets/js/i18n/kk.js": 200
+        }
+      }
     }
   ]
 }

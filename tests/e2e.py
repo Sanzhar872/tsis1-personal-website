@@ -475,9 +475,10 @@ def main():
                               "LCP_ms": round(rep["audits"]["largest-contentful-paint"]["numericValue"]),
                               "CLS": round(rep["audits"]["cumulative-layout-shift"]["numericValue"], 3)}
             for preset, s in ev.items():
-                assert s["performance"] is not None and s["performance"] >= 90, f"{preset} performance {s['performance']} < 90: {ev}"
+                for cat in ("performance", "accessibility", "best-practices", "seo"):
+                    assert s[cat] is not None and s[cat] >= 90, f"{preset} {cat} {s[cat]} < 90: {ev}"
             return ev
-        record("T18", "NFR-03 / NFR-02", "Lighthouse on the live home page: Performance >= 90 (mobile and desktop)", t17)
+        record("T18", "NFR-03 / NFR-02", "Lighthouse on the live home page: all four categories >= 90 (mobile and desktop)", t17)
 
         # ------------------------------------------------------------------ NFR-05 deny rules
         def t19():
