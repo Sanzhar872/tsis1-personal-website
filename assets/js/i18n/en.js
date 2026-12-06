@@ -52,7 +52,6 @@ window.I18N.en = {
   "home.plans.title": "Plans",
   "home.plans.business": "Grow the auto parts business.",
   "home.plans.masters": "Get into a master's programme in Europe.",
-  "home.more": "More about projects and experience",
 
   /* ---- Education ---- */
   "edu.h1": "Education",

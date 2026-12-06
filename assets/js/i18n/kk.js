@@ -52,7 +52,6 @@ window.I18N.kk = {
   "home.plans.title": "Жоспарлар",
   "home.plans.business": "Авторазбор бизнесін дамыту.",
   "home.plans.masters": "Еуропадағы магистратураға түсу.",
-  "home.more": "Жобалар мен тәжірибе туралы толығырақ",
 
   /* ---- Education ---- */
   "edu.h1": "Білім",

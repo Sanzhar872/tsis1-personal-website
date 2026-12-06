@@ -52,7 +52,6 @@ window.I18N.ru = {
   "home.plans.title": "Планы",
   "home.plans.business": "Развивать бизнес авторазбора.",
   "home.plans.masters": "Поступить в магистратуру в Европе.",
-  "home.more": "Подробнее о проектах и опыте",
 
   /* ---- Education ---- */
   "edu.h1": "Образование",
