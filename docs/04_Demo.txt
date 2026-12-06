@@ -1,0 +1,43 @@
+TSIS #01 — Demo information
+Sanzhar Saparkhan, KBTU — Software Engineering (instructor Zhomart U. Aldamuratov)
+
+Live site:        https://sanzhar-saparkhan.infinityfree.io
+Repository:       https://github.com/Sanzhar872/tsis1-personal-website (public)
+Final release:    git tag v1.0 -> commit 0e47d784f029bb82febaadb17e4aaf78cf9baf7c
+Deployed code:    commit 91e2a3e (site files in v1.0 are identical)
+Launch date:      06.12.2026 (first upload); fixed version re-uploaded 06.12.2026
+Hosting:          InfinityFree free plan (Apache), shared SSL for *.infinityfree.io
+Built with:       Claude Code, Claude Opus 5.5 (claude-opus-5-5)
+
+Pages (switch language with KZ / RU / EN in the header):
+  /index.html      Home: name, intro, "What I'm proud of", plans
+  /education.html  KBTU, major, School No. 125, 5 courses
+  /projects.html   3 projects with live demos, work experience
+  /about.html      interests, skills, languages, extracurricular activities
+  /contact.html    GitHub, LinkedIn, privacy statement
+  any unknown URL  custom 404 page
+  ?lang=kk|ru|en   open a page directly in a language
+
+Suggested demo path (about 2 minutes):
+  1. Open the home page -> name, KBTU and the one-line intro are visible without scrolling.
+  2. Press KZ -> all text, title and <html lang> switch; open Education -> stays Kazakh; reload -> still Kazakh.
+  3. Projects -> press "Demo" on any card -> opens in a new tab over HTTPS; Cinema Web is labelled as a KBTU team project.
+  4. Narrow the window to a phone width -> burger menu; Esc closes it.
+  5. Press Tab on any page -> "Skip to content" link appears first; focus ring is always visible.
+  6. Open /something-missing -> styled 404 page with a link home.
+
+Automated verification (final run 2026-12-06): 18/18 tests PASS (tests/e2e.py, results in tests/results/).
+Lighthouse (home page): mobile 99/100/100/100, desktop 100/100/100/100 (Performance/Accessibility/Best practices/SEO).
+
+Known limitations:
+  - InfinityFree shows a JavaScript bot check on the first visit (sets a technical "__test" cookie, adds ?i=1 to the URL).
+    curl and some link-preview bots receive the check page instead of the site. The site itself sets no cookies.
+  - The subdomain was created on 06.12.2026; some ISPs may still cache an old DNS answer for up to ~72 hours.
+    If the site does not open, try another network (e.g. mobile data) or a public DNS (1.1.1.1).
+  - Free hosting: no SLA; a 502 error was seen once over plain http during DNS propagation.
+  - Cinema Web card has no "Stack" row: the team repository is not in the author's account, so the stack was not invented.
+  - Automated tests ran in Chromium only; Firefox / Safari / Edge were not verified automatically.
+  - Planned for v1.1 (agentic review): footer wording about cookies, heading for the contact links section,
+    aria-labelledby on education sections, stricter .htaccess deny rules, CSS clean-up.
+
+No passwords or credentials are included in this file or in the repository.

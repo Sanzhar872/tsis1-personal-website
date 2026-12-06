@@ -582,7 +582,7 @@ H("7.1 Workflow", 2)
 B([
     "Tool: Claude Code desktop app (Code tab) with Claude Opus 5.5 (claude-opus-5-5), Windows 11. One continuous session on 06.12.2026.",
     "Claude used: file tools and shell (git, gh, node, python), the built-in browser pane for visual checks, Playwright for live-site tests, a background sub-agent for the independent code review, python-docx for this report.",
-    "Human-in-the-loop decisions: stack source and extracturricular content (clarifying questions), repository visibility (created private, made public by the author), Kazakh wording, link removal, deployment (performed by the author — CAPTCHA and account steps cannot be done by the AI).",
+    "Human-in-the-loop decisions: stack source and extracurricular content (clarifying questions), repository visibility (created private, made public by the author), Kazakh wording, link removal, deployment (performed by the author — CAPTCHA and account steps cannot be done by the AI).",
     "Safety boundaries observed: Claude did not type passwords, did not solve the CAPTCHA, did not upload to the hosting itself, and did not commit an unexpected change made by someone else without asking (index.html, see T6.4).",
 ])
 H("7.2 Context engineering", 2)
