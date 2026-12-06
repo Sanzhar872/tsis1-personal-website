@@ -18,7 +18,6 @@ window.I18N.ru = {
   /* ---- Common: header, navigation, footer ---- */
   "common.skip": "Перейти к содержимому",
   "common.name": "Санжар Сапархан",
-  "common.brandLabel": "Санжар Сапархан — на главную",
   "common.navLabel": "Основная навигация",
   "common.menuOpen": "Открыть меню",
   "common.menuClose": "Закрыть меню",

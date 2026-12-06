@@ -18,7 +18,6 @@ window.I18N.en = {
   /* ---- Common ---- */
   "common.skip": "Skip to content",
   "common.name": "Sanzhar Saparkhan",
-  "common.brandLabel": "Sanzhar Saparkhan — home",
   "common.navLabel": "Main navigation",
   "common.menuOpen": "Open menu",
   "common.menuClose": "Close menu",

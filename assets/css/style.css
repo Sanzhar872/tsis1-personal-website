@@ -266,10 +266,18 @@ main:focus {
   text-overflow: ellipsis;
 }
 
-/* Very narrow screens: keep the mark only, the h1 still shows the name */
+/* Very narrow screens: show the mark only. The name is hidden visually but
+   stays in the accessibility tree, because it is the link's accessible name
+   (no aria-label, so the name always matches the visible text — WCAG 2.5.3). */
 @media (max-width: 379px) {
   .brand-name {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
 }
 
