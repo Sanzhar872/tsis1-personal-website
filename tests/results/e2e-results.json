@@ -1,7 +1,7 @@
 {
   "base_url": "https://sanzhar-saparkhan.infinityfree.io",
-  "started": "2026-12-06T08:31:20",
-  "finished": "2026-12-06T08:33:16",
+  "started": "2026-12-06T08:36:23",
+  "finished": "2026-12-06T08:38:21",
   "summary": {
     "PASS": 19,
     "FAIL": 0,
@@ -304,7 +304,7 @@
     {
       "id": "T18",
       "ref": "NFR-03 / NFR-02",
-      "title": "Lighthouse on the live home page: Performance >= 90 (mobile and desktop)",
+      "title": "Lighthouse on the live home page: all four categories >= 90 (mobile and desktop)",
       "status": "PASS",
       "evidence": {
         "mobile": {
@@ -312,8 +312,8 @@
           "performance": 99,
           "accessibility": 100,
           "best-practices": 100,
-          "seo": 92,
-          "LCP_ms": 1806,
+          "seo": 100,
+          "LCP_ms": 1831,
           "CLS": 0
         },
         "desktop": {
@@ -321,8 +321,8 @@
           "performance": 100,
           "accessibility": 100,
           "best-practices": 100,
-          "seo": 92,
-          "LCP_ms": 467,
+          "seo": 100,
+          "LCP_ms": 483,
           "CLS": 0
         }
       }

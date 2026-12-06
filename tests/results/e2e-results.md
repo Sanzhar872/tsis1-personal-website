@@ -1,6 +1,6 @@
 # E2E results — https://sanzhar-saparkhan.infinityfree.io
 
-Run: 2026-12-06T08:31:20 → 2026-12-06T08:33:16  
+Run: 2026-12-06T08:36:23 → 2026-12-06T08:38:21  
 Summary: {'PASS': 19, 'FAIL': 0, 'SKIPPED': 0}
 
 | ID | Requirement | Test | Result |
@@ -22,5 +22,5 @@ Summary: {'PASS': 19, 'FAIL': 0, 'SKIPPED': 0}
 | T15 | NFR-02 | axe-core (WCAG 2.1 A/AA + best practices): 0 violations on 6 pages x 3 languages | **PASS** |
 | T16 | NFR-02 | Dark theme (prefers-color-scheme: dark): no WCAG AA colour-contrast violations | **PASS** |
 | T17 | NFR-03 / NFR-04 | Home page < 500 KB, no third-party requests, only 'lang' in localStorage, no site cookies | **PASS** |
-| T18 | NFR-03 / NFR-02 | Lighthouse on the live home page: Performance >= 90 (mobile and desktop) | **PASS** |
+| T18 | NFR-03 / NFR-02 | Lighthouse on the live home page: all four categories >= 90 (mobile and desktop) | **PASS** |
 | T19 | NFR-05 / NFR-04 | Repository/dev files are denied (403) even if uploaded by mistake; site assets stay public | **PASS** |
