@@ -30,6 +30,7 @@ FILL = "[ЗАПОЛНИТЬ: {}]"
 final = json.loads((RES / "e2e-results-final.json").read_text(encoding="utf-8"))
 run3 = json.loads((RES / "e2e-results-run3-final.json").read_text(encoding="utf-8"))
 run4 = json.loads((RES / "e2e-results-run4.json").read_text(encoding="utf-8"))
+run5 = json.loads((RES / "e2e-results-run5.json").read_text(encoding="utf-8"))
 run1 = json.loads((RES / "e2e-results-run1.json").read_text(encoding="utf-8"))
 run2 = json.loads((RES / "e2e-results-run2.json").read_text(encoding="utf-8"))
 review = json.loads((DOCS / "review" / "agentic-review.json").read_text(encoding="utf-8"))
@@ -514,7 +515,7 @@ def short(ev):
 
 table(["ID", "Req.", "Test", "Result", "Evidence (abridged)"],
       [[r["id"], r["ref"], r["title"], r["status"], short(r["evidence"])] for r in final["results"]],
-      widths=[1, 2, 5, 1.4, 7.6], caption="Final automated test run (run 5, v1.1)", size=7.5)
+      widths=[1, 2, 5, 1.4, 7.6], caption="Final automated test run (run 6, v1.1)", size=7.5)
 H("6.3 Test runs history", 2)
 table(["Run", "Time", "PASS", "FAIL", "What happened"], [
     ["1", run1["started"], run1["summary"]["PASS"], run1["summary"]["FAIL"],
@@ -525,8 +526,10 @@ table(["Run", "Time", "PASS", "FAIL", "What happened"], [
      "All 18 tests pass on the live site. T09 extended (TH-02) to walk the full Tab order from the top of the page (16 focusable elements). Tag v1.0."],
     ["4 (v1.1)", run4["started"], run4["summary"]["PASS"], run4["summary"]["FAIL"],
      "After re-upload of the review fixes: new test T19 failed with ECONNRESET on /.git/config. Investigation: Apache returns 403, but InfinityFree replaces it with 302 → errors.infinityfree.net/errors/403/ and its proxy resets /.git/ requests. No file was served — the test’s assumption was wrong (TH-03)."],
-    ["5 (final, v1.1)", final["started"], final["summary"]["PASS"], final["summary"]["FAIL"],
-     "After TH-03 and the Cinema Web stack (R-01) were deployed: all tests pass on the live site."],
+    ["5", run5["started"], run5["summary"]["PASS"], run5["summary"]["FAIL"],
+     "After TH-03 and the Cinema Web stack (R-01): 19/19 PASS, but the T18 evidence showed Lighthouse SEO 92 (was 100) → defect D-03, a regression from R-04: blocking *.txt turned /robots.txt into the hosting 403 page. T18 only checked Performance, so it still passed; T18 was tightened to require ≥ 90 in all four categories."],
+    ["6 (final, v1.1)", final["started"], final["summary"]["PASS"], final["summary"]["FAIL"],
+     "After D-03 was fixed and .htaccess re-uploaded: all tests pass, Lighthouse back to 100 SEO."],
 ], widths=[1.5, 3.2, 1.2, 1.2, 9.9], caption="Test runs", size=8.5)
 lh = T["T18"]["evidence"]
 table(["Lighthouse (live home page)", "Performance", "Accessibility", "Best practices", "SEO", "LCP", "CLS"], [
@@ -570,6 +573,7 @@ table(["ID", "Type", "Description", "Found by", "Fix / commit", "Re-test"], [
     ["D-02", "Accessibility (WCAG 2.5.3)", "Kazakh Demo button labels “… демосын …” did not contain the visible word “Демо”", "Local axe run after D-01", "Labels rewritten — 91e2a3e", "T15 PASS (run 3)"],
     ["TH-01", "Test harness", "axe could not be injected: blocked by the site’s CSP", "E2E run 1", "bypass_csp in test browser only", "T15/T16 executed"],
     ["TH-02", "Test harness (coverage)", "Focus test only covered elements after <main> (6 of 16)", "Claude reviewing evidence of run 3", "Walk full Tab order from page top", "T09 PASS, 16 elements"],
+    ["D-03", "Regression (SEO)", "R-04 fix blocked *.txt, so /robots.txt returned the hosting 403 page; Lighthouse SEO 100 → 92 (robots-txt audit)", "Review of run-5 evidence", "txt removed from the deny list; T18 checks all categories — 609ccec", "T18 PASS (run 6)"],
     ["TH-03", "Test harness (hosting behaviour)", "T19 expected a plain 403; InfinityFree answers 302 → its own 403 page and resets /.git/ connections", "E2E run 4", "Test accepts 403, 302 to /errors/403 and proxy reset; raw responses recorded", "T19 PASS (run 5)"],
     ["R-01…R-09", "Review findings", "Agentic review (T7.3): cookie wording, headings, deny rules, CSS, layout drift, Cinema Web stack", "Sub-agent review", "bfff8ab, " + SITE_COMMIT, "Run 5"],
     ["B-1…B-4", "Self-review", "See Table in T4.4 (#1–#4)", "Claude self-review", "Fixed before first commit", "Browser check"],
