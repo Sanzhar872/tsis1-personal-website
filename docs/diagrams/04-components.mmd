@@ -1,0 +1,29 @@
+%% Component view: static files served by Apache, no build step, no backend.
+flowchart TB
+  subgraph browser["Visitor's browser"]
+    html["6 HTML pages<br/>(semantic markup + RU fallback text)"]
+    css["assets/css/style.css<br/>CSS variables, light/dark,<br/>mobile-first, reduced-motion"]
+    main["assets/js/main.js<br/>burger menu, scroll reveal"]
+    i18n["assets/js/i18n.js<br/>language engine"]
+    dict["assets/js/i18n/kk.js · ru.js · en.js<br/>147 keys each"]
+    ls[("localStorage<br/>key: lang")]
+    html --> css
+    html --> main
+    html --> i18n
+    i18n --> dict
+    i18n <--> ls
+    main -. "SiteI18n.t()" .-> i18n
+  end
+  subgraph host["InfinityFree (Apache)"]
+    ht[".htaccess<br/>HTTPS redirect · ErrorDocument 404<br/>security headers · CSP · caching"]
+    files["htdocs/ static files"]
+    ht --- files
+  end
+  subgraph dev["Developer machine / GitHub"]
+    chk["tools/check-i18n.js<br/>(Node, no deps)"]
+    tests["tests/e2e (Playwright + axe)"]
+  end
+  files -- HTTPS --> browser
+  chk -. validates .-> dict
+  chk -. validates .-> html
+  tests -. tests live site .-> files

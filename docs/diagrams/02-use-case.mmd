@@ -1,0 +1,21 @@
+%% Use-case view (Mermaid has no native UML use-case diagram; actors are drawn as stadium nodes).
+flowchart LR
+  rec(["👤 Recruiter / employer"])
+  kk(["👤 Kazakh-speaking visitor"])
+  teacher(["👤 Teacher"])
+  mob(["👤 Mobile / keyboard user"])
+  subgraph site["Personal website"]
+    uc1(("UC1 See who the author is<br/>in 10 s (AC-01)"))
+    uc2(("UC2 Switch language<br/>KZ/RU/EN (AC-02)"))
+    uc3(("UC3 Keep language across<br/>pages (AC-03)"))
+    uc4(("UC4 Read education<br/>and courses (AC-04)"))
+    uc5(("UC5 Open live project<br/>demo (AC-05)"))
+    uc6(("UC6 Use mobile menu<br/>(AC-06)"))
+    uc7(("UC7 Find professional<br/>contacts (AC-07)"))
+    uc8(("UC8 Navigate by keyboard,<br/>skip link (AC-08)"))
+  end
+  rec --- uc1 & uc5 & uc7
+  kk --- uc2 & uc3
+  teacher --- uc4
+  mob --- uc6 & uc8
+  uc2 -. include .-> uc3

@@ -1,0 +1,325 @@
+{
+  "base_url": "https://sanzhar-saparkhan.infinityfree.io",
+  "started": "2026-12-06T06:57:48",
+  "finished": "2026-12-06T06:59:21",
+  "summary": {
+    "PASS": 16,
+    "FAIL": 2,
+    "SKIPPED": 0
+  },
+  "results": [
+    {
+      "id": "T01",
+      "ref": "AC-01 / FR-01",
+      "title": "Name, university and one-line intro visible without scrolling (1440 and 375 px)",
+      "status": "PASS",
+      "evidence": {
+        "1440x900": {
+          "h1": "Санжар Сапархан",
+          "lead": "Студент KBTU, специальность «Информационные системы», Алматы.",
+          "introBottom": 328,
+          "h1Top": 109,
+          "vh": 900,
+          "scrollY": 0
+        },
+        "375x812": {
+          "h1": "Санжар Сапархан",
+          "lead": "Студент KBTU, специальность «Информационные системы», Алматы.",
+          "introBottom": 470,
+          "h1Top": 245,
+          "vh": 812,
+          "scrollY": 0
+        }
+      }
+    },
+    {
+      "id": "T02",
+      "ref": "AC-02 / FR-08",
+      "title": "KZ switches lang, title and every translated node; user stays on the same page (6 pages)",
+      "status": "PASS",
+      "evidence": {
+        "index.html": {
+          "translated_nodes": 36,
+          "title": "Санжар Сапархан — ҚБТУ студенті"
+        },
+        "education.html": {
+          "translated_nodes": 55,
+          "title": "Білім — Санжар Сапархан"
+        },
+        "projects.html": {
+          "translated_nodes": 58,
+          "title": "Жобалар мен тәжірибе — Санжар Сапархан"
+        },
+        "about.html": {
+          "translated_nodes": 47,
+          "title": "Мен туралы — Санжар Сапархан"
+        },
+        "contact.html": {
+          "translated_nodes": 34,
+          "title": "Байланыс — Санжар Сапархан"
+        },
+        "missing-page-for-404": {
+          "translated_nodes": 25,
+          "title": "Бет табылмады — Санжар Сапархан"
+        }
+      }
+    },
+    {
+      "id": "T03",
+      "ref": "AC-03 / FR-08",
+      "title": "EN choice survives navigation to another page and reload (localStorage)",
+      "status": "PASS",
+      "evidence": {
+        "after_navigation": [
+          "en",
+          "Education"
+        ],
+        "after_reload": [
+          "en",
+          "Education",
+          "en"
+        ]
+      }
+    },
+    {
+      "id": "T04",
+      "ref": "FR-08",
+      "title": "?lang=kk is applied and stored; an unsupported ?lang is ignored",
+      "status": "PASS",
+      "evidence": {
+        "?lang=kk": [
+          "kk",
+          "kk"
+        ],
+        "next page": "kk",
+        "?lang=xx": "kk"
+      }
+    },
+    {
+      "id": "T05",
+      "ref": "AC-04 / FR-02 / FR-03",
+      "title": "Education: KBTU, major, school, 5 courses with descriptions, no grades",
+      "status": "PASS",
+      "evidence": {
+        "subjects": [
+          "Алгоритмы и структуры данных",
+          "Статистика",
+          "Базы данных",
+          "Веб-разработка",
+          "ИТ-инфраструктура и компьютерные сети"
+        ],
+        "grade_terms_found": 0
+      }
+    },
+    {
+      "id": "T06",
+      "ref": "AC-05 / FR-04",
+      "title": "Each 'Demo' opens the project in a new tab over HTTPS; Cinema Web marked as team project",
+      "status": "PASS",
+      "evidence": {
+        "opened": [
+          {
+            "href": "https://auto-razbor-zhomart.vercel.app/",
+            "opened_url": "https://auto-razbor-zhomart.vercel.app/",
+            "title": "АвтоРазбор — Б/У запчасти в Алматы"
+          },
+          {
+            "href": "https://autoparts-sales-tracker.vercel.app/",
+            "opened_url": "https://autoparts-sales-tracker.vercel.app/",
+            "title": "Продажи авторазбора"
+          },
+          {
+            "href": "https://cinema-web-zeta.vercel.app/",
+            "opened_url": "https://cinema-web-zeta.vercel.app/",
+            "title": "Alatau Cinema"
+          }
+        ],
+        "team_badge": "Учебный командный проект (KBTU)"
+      }
+    },
+    {
+      "id": "T07",
+      "ref": "AC-06 / FR-09 / NFR-01",
+      "title": "375 px: burger shows all 5 items, Escape closes; no horizontal scroll on any page (375 and 320 px)",
+      "status": "PASS",
+      "evidence": {
+        "index.html": "scrollWidth 375 <= clientWidth 375",
+        "education.html": "scrollWidth 375 <= clientWidth 375",
+        "projects.html": "scrollWidth 375 <= clientWidth 375",
+        "about.html": "scrollWidth 375 <= clientWidth 375",
+        "contact.html": "scrollWidth 375 <= clientWidth 375",
+        "404.html": "scrollWidth 375 <= clientWidth 375",
+        "menu_items_visible": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "escape_closes_and_returns_focus": true,
+        "320px": [
+          320,
+          320
+        ]
+      }
+    },
+    {
+      "id": "T08",
+      "ref": "AC-07 / FR-07 / NFR-04",
+      "title": "Contact: GitHub + LinkedIn + privacy statement; no phone, e-mail or address",
+      "status": "PASS",
+      "evidence": {
+        "links": [
+          "https://github.com/Sanzhar872",
+          "https://www.linkedin.com/in/%D1%81%D0%B0%D0%BD%D0%B6%D0%B0%D1%80-%D1%81%D0%B0%D0%BF%D0%B0%D1%80%D1%85%D0%B0%D0%BD-70a88b353/"
+        ],
+        "privacy_items": 5,
+        "phone_or_email": 0
+      }
+    },
+    {
+      "id": "T09",
+      "ref": "AC-08 / NFR-02",
+      "title": "First Tab = visible skip link -> main; every focusable element shows a focus ring",
+      "status": "PASS",
+      "evidence": {
+        "first_tab": {
+          "cls": "skip-link",
+          "top": 8,
+          "outline": "solid",
+          "bg": "rgb(29, 95, 201)"
+        },
+        "focus_after_enter": "main",
+        "focusable_checked": 6,
+        "without_focus_ring": 0
+      }
+    },
+    {
+      "id": "T10",
+      "ref": "FR-10 / NFR-05",
+      "title": "Unknown URLs (flat and nested) return HTTP 404 with the styled custom page",
+      "status": "PASS",
+      "evidence": {
+        "no-such-page": {
+          "status": 404,
+          "h1": "Страница не найдена",
+          "styled": "rgb(29, 95, 201)",
+          "home": "/index.html"
+        },
+        "a/b/c/deep-missing.html": {
+          "status": 404,
+          "h1": "Страница не найдена",
+          "styled": "rgb(29, 95, 201)",
+          "home": "/index.html"
+        }
+      }
+    },
+    {
+      "id": "T11",
+      "ref": "NFR-05",
+      "title": "http:// request ends on https://",
+      "status": "PASS",
+      "evidence": {
+        "final_url": "https://sanzhar-saparkhan.infinityfree.io/about.html?i=1",
+        "document_responses": [
+          "200 http://sanzhar-saparkhan.infinityfree.io/about.html",
+          "301 http://sanzhar-saparkhan.infinityfree.io/about.html?i=1",
+          "200 https://sanzhar-saparkhan.infinityfree.io/about.html?i=1"
+        ]
+      }
+    },
+    {
+      "id": "T12",
+      "ref": "NFR-05",
+      "title": "Security headers present on the live site (nosniff, X-Frame-Options, Referrer-Policy, CSP)",
+      "status": "PASS",
+      "evidence": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "content-security-policy": "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; object-src 'none'",
+        "content-type": "text/html; charset=utf-8"
+      }
+    },
+    {
+      "id": "T13",
+      "ref": "NFR / UTF-8",
+      "title": "Kazakh letters render correctly on the hosting (UTF-8, no mojibake)",
+      "status": "PASS",
+      "evidence": {
+        "characterSet": "UTF-8",
+        "kazakh_letters_in_source": "іғқңүұәө",
+        "rendered_on_live_site": "іғқңүұәө",
+        "not_used_in_texts": "һ"
+      }
+    },
+    {
+      "id": "T14",
+      "ref": "NFR-05 / FR-09",
+      "title": "All external links use target=_blank + rel=noopener noreferrer; no broken internal links",
+      "status": "PASS",
+      "evidence": {
+        "internal_links_checked": 6,
+        "broken": 0,
+        "external_links_ok": true
+      }
+    },
+    {
+      "id": "T15",
+      "ref": "NFR-02",
+      "title": "axe-core (WCAG 2.1 A/AA + best practices): 0 violations on 6 pages x 3 languages",
+      "status": "FAIL",
+      "evidence": "ERROR: playwright._impl._errors.Error: Page.add_script_tag: Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-uqCG6CBDS4wcWZBHgR2N6WthZrQuEoKMiUOtmHkRyq4='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
+    },
+    {
+      "id": "T16",
+      "ref": "NFR-02",
+      "title": "Dark theme (prefers-color-scheme: dark): no WCAG AA colour-contrast violations",
+      "status": "FAIL",
+      "evidence": "ERROR: playwright._impl._errors.Error: Page.add_script_tag: Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-uqCG6CBDS4wcWZBHgR2N6WthZrQuEoKMiUOtmHkRyq4='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
+    },
+    {
+      "id": "T17",
+      "ref": "NFR-03 / NFR-04",
+      "title": "Home page < 500 KB, no third-party requests, only 'lang' in localStorage, no site cookies",
+      "status": "PASS",
+      "evidence": {
+        "home_page_bytes_uncompressed": 98198,
+        "third_party_requests": 0,
+        "localStorage_keys": [
+          "lang"
+        ],
+        "cookies": [
+          "__test"
+        ],
+        "note": "__test is set by the InfinityFree bot check, not by the site (disclosed in privacy statement)"
+      }
+    },
+    {
+      "id": "T18",
+      "ref": "NFR-03 / NFR-02",
+      "title": "Lighthouse on the live home page: Performance >= 90 (mobile and desktop)",
+      "status": "PASS",
+      "evidence": {
+        "mobile": {
+          "final_url": "https://sanzhar-saparkhan.infinityfree.io/index.html?i=1",
+          "performance": 99,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "LCP_ms": 1817,
+          "CLS": 0
+        },
+        "desktop": {
+          "final_url": "https://sanzhar-saparkhan.infinityfree.io/index.html?i=1",
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "LCP_ms": 457,
+          "CLS": 0
+        }
+      }
+    }
+  ]
+}

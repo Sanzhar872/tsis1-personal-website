@@ -1,0 +1,24 @@
+%% Sequence: what happens when the visitor clicks "KZ".
+sequenceDiagram
+  actor V as Visitor
+  participant B as Button [data-lang="kk"]
+  participant I as i18n.js
+  participant S as localStorage
+  participant D as window.I18N.kk
+  participant DOM as Document
+  V->>B: click "KZ"
+  B->>I: delegated click handler
+  I->>S: setItem("lang","kk") (try/catch)
+  alt storage blocked
+    S-->>I: exception → storageWorks = false
+  end
+  I->>D: look up keys
+  I->>DOM: <html lang="kk">
+  I->>DOM: [data-i18n] → textContent
+  I->>DOM: [data-i18n-attr] → title, aria-label, alt, meta content
+  I->>DOM: aria-pressed on KZ/RU/EN
+  opt URL has ?lang= or storage blocked
+    I->>DOM: history.replaceState(?lang=kk), add ?lang to internal links
+  end
+  I-->>DOM: dispatch "i18n:change" (main.js re-labels burger)
+  Note over V,DOM: Next page load: ?lang → localStorage → default "ru"

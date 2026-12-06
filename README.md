@@ -35,7 +35,9 @@
 │   ├── js/i18n.js      Логика переключения языка
 │   ├── js/i18n/        Словари kk.js, ru.js, en.js
 │   └── img/            favicon.svg (сюда же — будущее фото)
-├── tools/check-i18n.js Проверка словарей
+├── tools/check-i18n.js Проверка словарей и ключей в HTML/JS
+├── tools/build_report.py Сборка docs/01_Report.docx
+├── tests/              E2E-тесты и скриншоты задеплоенного сайта (Playwright)
 ├── docs/               Исходное ТЗ, журнал работы, позже — UML и отчёт
 ├── README.md
 ├── AGENTS.md           Инструкции для AI-агентов и критерии приёмки
@@ -58,6 +60,23 @@
 ```bash
 node tools/check-i18n.js
 ```
+
+## Автотесты (задеплоенный сайт)
+
+`tests/e2e.py` — 18 приёмочных тестов по AC-01…AC-08 и NFR (Playwright + axe-core + Lighthouse). `tests/screenshots.py` — 36 скриншотов (6 страниц × kk/ru/en × 1440/375 px). Сайту эти инструменты не нужны, на хостинг они не загружаются.
+
+```bash
+pip install playwright && python -m playwright install chromium
+npm install axe-core lighthouse          # в любой временной папке
+AXE_JS=<путь>/axe-core/axe.min.js LIGHTHOUSE=<путь>/.bin/lighthouse python tests/e2e.py [base_url]
+python tests/screenshots.py [base_url]
+```
+
+- По умолчанию `base_url` = https://sanzhar-saparkhan.infinityfree.io.
+- T10–T12 (404, редирект HTTP→HTTPS, заголовки) требуют Apache с `.htaccess`, поэтому на локальном `python -m http.server` они падают.
+- Без `AXE_JS`/`LIGHTHOUSE` тесты T15, T16, T18 помечаются как SKIPPED, а не PASS.
+- Результаты сохраняются в `tests/results/` (JSON + Markdown).
+- curl не подходит: InfinityFree отдаёт JS-проверку от ботов (`?i=1`).
 
 ## Деплой на InfinityFree
 

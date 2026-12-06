@@ -41,7 +41,15 @@ Run before every commit:
 node tools/check-i18n.js
 ```
 
-It must print `i18n check passed` with **0 errors** (warnings should also be fixed). Then check manually in a browser: switch languages on each page, use the 375 px mobile menu, navigate with Tab, and try both light and dark themes.
+It must print `i18n check passed` with **0 errors** (warnings should also be fixed).
+
+After every deployment, run the acceptance suite against the live site (see README, “Автотесты”):
+
+```bash
+AXE_JS=... LIGHTHOUSE=... python tests/e2e.py https://sanzhar-saparkhan.infinityfree.io
+```
+
+All 18 tests must be PASS. T10–T12 need the real Apache host, so they fail on a local static server. Never mark a failing or skipped test as passed: record the defect, fix it, re-deploy and re-run. Then check manually in a browser: switch languages on each page, use the 375 px mobile menu, navigate with Tab, and try both light and dark themes.
 
 ## Acceptance criteria
 

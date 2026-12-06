@@ -24,8 +24,7 @@ const vm = require("vm");
 const ROOT = path.resolve(__dirname, "..");
 const DICT_DIR = path.join(ROOT, "assets", "js", "i18n");
 const LANGS = ["kk", "ru", "en"];
-// Keys referenced only from JavaScript (main.js), not from HTML attributes.
-const JS_ONLY_KEYS = new Set(["common.menuClose"]);
+const JS_DIR = path.join(ROOT, "assets", "js");
 
 let errors = 0;
 let warnings = 0;
@@ -131,8 +130,22 @@ function checkHtml(dicts, allKeys) {
     }
   }
 
+  // Keys referenced from site JavaScript (e.g. main.js burger labels) are found by
+  // scanning string literals that look like dictionary keys — no hard-coded list.
+  const jsFiles = fs.readdirSync(JS_DIR).filter((f) => f.endsWith(".js")).map((f) => path.join(JS_DIR, f));
+  for (const file of jsFiles) {
+    const src = fs.readFileSync(file, "utf8");
+    const lit = /["']([a-z][A-Za-z0-9]*(?:\.[A-Za-z0-9]+)+)["']/g;
+    let m;
+    while ((m = lit.exec(src))) {
+      if (allKeys.has(m[1])) used.add(m[1]);
+      else if (/^(common|nav|footer|meta|home|edu|proj|exp|about|contact|privacy|notFound)\./.test(m[1]))
+        error(`${path.relative(ROOT, file)}: key "${m[1]}" not found in dictionaries`);
+    }
+  }
+
   for (const key of allKeys) {
-    if (!used.has(key) && !JS_ONLY_KEYS.has(key)) warn(`key "${key}" is not used in any HTML file`);
+    if (!used.has(key)) warn(`key "${key}" is not used in any HTML or JS file`);
   }
   return htmlFiles.length;
 }

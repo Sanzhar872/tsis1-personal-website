@@ -1,0 +1,13 @@
+%% Sitemap: every page links to every other page through the shared header nav.
+flowchart TB
+  root(["sanzhar-saparkhan.infinityfree.io"])
+  root --> index["index.html<br/>Home: name, intro, What I'm proud of, Plans"]
+  index --> edu["education.html<br/>KBTU card ↗, School No.125 card ↗, 5 courses"]
+  index --> proj["projects.html<br/>3 project cards (Demo ↗), Work experience"]
+  index --> about["about.html<br/>Interests, Skills, Languages, Extracurricular"]
+  index --> contact["contact.html<br/>GitHub ↗, LinkedIn ↗, Privacy statement"]
+  root -.->|any unknown URL| nf["404.html<br/>Page not found → Home"]
+  subgraph shared["Shared on every page"]
+    h["Header: brand · nav · KZ/RU/EN · burger (mobile)"]
+    f["Footer: © · privacy link · GitHub · LinkedIn"]
+  end
