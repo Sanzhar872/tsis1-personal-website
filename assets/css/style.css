@@ -506,8 +506,10 @@ main:focus {
   }
 }
 
-/* Avatar placeholder with initials; swap for <img class="avatar"> later */
+/* Round profile photo (portrait image cropped to a circle around the face).
+   The gradient and initials styles remain as a fallback for a <div> placeholder. */
 .avatar {
+  object-position: 50% 30%;
   display: grid;
   place-items: center;
   width: 7rem;

@@ -26,7 +26,7 @@ window.I18N.kk = {
   "common.langKk": "Қазақ тіліне ауысу",
   "common.langRu": "Орыс тіліне ауысу",
   "common.langEn": "Ағылшын тіліне ауысу",
-  "common.avatar": "SS бас әріптері бар аватар",
+  "common.photoAlt": "Санжар Сапарханның суреті",
   "nav.home": "Басты бет",
   "nav.education": "Білім",
   "nav.projects": "Жобалар",

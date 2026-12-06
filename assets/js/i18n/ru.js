@@ -26,7 +26,7 @@ window.I18N.ru = {
   "common.langKk": "Переключить на казахский",
   "common.langRu": "Переключить на русский",
   "common.langEn": "Переключить на английский",
-  "common.avatar": "Аватар с инициалами SS",
+  "common.photoAlt": "Фото Санжара Сапархана",
   "nav.home": "Главная",
   "nav.education": "Образование",
   "nav.projects": "Проекты",

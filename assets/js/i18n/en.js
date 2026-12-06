@@ -26,7 +26,7 @@ window.I18N.en = {
   "common.langKk": "Switch to Kazakh",
   "common.langRu": "Switch to Russian",
   "common.langEn": "Switch to English",
-  "common.avatar": "Avatar with the initials SS",
+  "common.photoAlt": "Photo of Sanzhar Saparkhan",
   "nav.home": "Home",
   "nav.education": "Education",
   "nav.projects": "Projects",
