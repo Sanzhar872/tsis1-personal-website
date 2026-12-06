@@ -8,7 +8,8 @@
  *   - a dictionary fails to load or is missing
  *   - key sets differ between dictionaries
  *   - empty / non-string values
- *   - a key used in HTML (data-i18n / data-i18n-attr) is missing from dictionaries
+ *   - a key used in HTML (data-i18n / data-i18n-attr) or site JS is missing from dictionaries
+ *   - skip link, header or footer differ between pages (shared layout drift)
  * Warnings (exit code 0):
  *   - Russian fallback text in HTML differs from ru.js
  *   - dictionary keys never used in HTML (may be used from JS)
@@ -150,11 +151,60 @@ function checkHtml(dicts, allKeys) {
   return htmlFiles.length;
 }
 
+/* ---------- Shared layout: header and footer must be identical on every page ---------- */
+function extractBlock(html, startTag, endTag) {
+  const start = html.indexOf(startTag);
+  if (start === -1) return null;
+  const end = html.indexOf(endTag, start);
+  return end === -1 ? null : html.slice(start, end + endTag.length);
+}
+
+function normalizeLayout(block) {
+  return block
+    .replace(/ aria-current="page"/g, "")   // differs per page by design
+    .replace(/(href|src)="\//g, '$1="')     // 404.html uses root-absolute paths
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function checkLayout() {
+  const pages = fs.readdirSync(ROOT).filter((f) => f.endsWith(".html"));
+  const blocks = [
+    ["skip link", '<a class="skip-link"', "</a>"],
+    ["header", '<header class="site-header">', "</header>"],
+    ["footer", '<footer class="site-footer">', "</footer>"],
+  ];
+  const reference = "index.html";
+  const refHtml = fs.readFileSync(path.join(ROOT, reference), "utf8");
+  for (const [name, start, end] of blocks) {
+    const ref = extractBlock(refHtml, start, end);
+    if (!ref) { error(`${reference}: ${name} not found`); continue; }
+    for (const page of pages) {
+      if (page === reference) continue;
+      const html = fs.readFileSync(path.join(ROOT, page), "utf8");
+      const block = extractBlock(html, start, end);
+      if (!block) error(`${page}: ${name} not found`);
+      else if (normalizeLayout(block) !== normalizeLayout(ref))
+        error(`${page}: ${name} differs from ${reference} (shared layout must be identical on all pages)`);
+    }
+  }
+  // exactly one aria-current="page" per page header (404 has none)
+  for (const page of pages) {
+    const html = fs.readFileSync(path.join(ROOT, page), "utf8");
+    const header = extractBlock(html, '<header class="site-header">', "</header>") || "";
+    const current = (header.match(/aria-current="page"/g) || []).length;
+    const expected = page === "404.html" ? 0 : 1;
+    if (current !== expected) error(`${page}: ${current} aria-current links in header, expected ${expected}`);
+  }
+  return pages.length;
+}
+
 /* ---------- Run ---------- */
 console.log("Checking i18n dictionaries…");
 const dicts = loadDictionaries();
 const allKeys = checkDictionaries(dicts);
 const pages = checkHtml(dicts, allKeys);
+checkLayout();
 
 console.log(
   `\n${Object.keys(dicts).length} dictionaries, ${allKeys.size} keys, ${pages} HTML files — ` +

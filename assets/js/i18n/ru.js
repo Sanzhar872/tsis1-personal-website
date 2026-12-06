@@ -32,7 +32,7 @@ window.I18N.ru = {
   "nav.about": "Обо мне",
   "nav.contact": "Контакты",
   "footer.rights": "© 2026 Санжар Сапархан",
-  "footer.note": "Без cookies и аналитики.",
+  "footer.note": "Сайт не ставит cookies и не использует аналитику.",
   "footer.privacy": "Приватность",
   "footer.linksLabel": "Профессиональные профили",
   "footer.githubLabel": "GitHub (открывается в новой вкладке)",
@@ -146,6 +146,7 @@ window.I18N.ru = {
 
   /* ---- Contact & privacy ---- */
   "contact.h1": "Контакты",
+  "contact.profiles.title": "Профессиональные профили",
   "contact.lead": "Связаться со мной проще всего через профессиональные профили.",
   "contact.github.handle": "github.com/Sanzhar872",
   "contact.github.label": "GitHub: github.com/Sanzhar872 (открывается в новой вкладке)",

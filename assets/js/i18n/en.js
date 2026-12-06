@@ -32,7 +32,7 @@ window.I18N.en = {
   "nav.about": "About",
   "nav.contact": "Contact",
   "footer.rights": "© 2026 Sanzhar Saparkhan",
-  "footer.note": "No cookies, no analytics.",
+  "footer.note": "The site sets no cookies and uses no analytics.",
   "footer.privacy": "Privacy",
   "footer.linksLabel": "Professional profiles",
   "footer.githubLabel": "GitHub (opens in a new tab)",
@@ -146,6 +146,7 @@ window.I18N.en = {
 
   /* ---- Contact & privacy ---- */
   "contact.h1": "Contact",
+  "contact.profiles.title": "Professional profiles",
   "contact.lead": "The easiest way to reach me is through my professional profiles.",
   "contact.github.handle": "github.com/Sanzhar872",
   "contact.github.label": "GitHub: github.com/Sanzhar872 (opens in a new tab)",

@@ -37,11 +37,13 @@ ErrorDocument 404 /404.html
   Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; object-src 'none'"
 </IfModule>
 
-# Block access to repository and documentation files on the server
+# Block access to repository, tooling and documentation files if they are
+# uploaded by mistake: dot-folders/files (.git, .gitignore, .gitattributes,
+# .claude), dev folders and non-site file types. Only *.html and assets/ are public.
 <IfModule mod_rewrite.c>
-  RewriteRule (^|/)\.git(/|$) - [F,L]
-  RewriteRule ^(tools|docs)(/|$) - [F,L]
-  RewriteRule ^(README|AGENTS)\.md$ - [F,L]
+  RewriteRule (^|/)\.(git|claude) - [F,L]
+  RewriteRule ^(tools|docs|tests)(/|$) - [F,L]
+  RewriteRule \.(md|py|zip|mmd|json|docx|pdf|txt)$ - [F,L]
 </IfModule>
 
 # --- Caching ---------------------------------------------------------------

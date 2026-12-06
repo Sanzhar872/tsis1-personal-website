@@ -84,7 +84,7 @@ python tests/screenshots.py [base_url]
 2. В панели включить бесплатный SSL-сертификат и дождаться, пока он заработает. Пока HTTPS не готов, редирект из `.htaccess` будет вести на неработающий адрес.
 3. Открыть **File Manager** (или подключиться по FTP, например через FileZilla) и перейти в папку `htdocs`.
 4. Удалить из `htdocs` стандартный `index2.html` / `default.php`, если он есть.
-5. Загрузить в `htdocs` **содержимое** проекта: `index.html`, `education.html`, `projects.html`, `about.html`, `contact.html`, `404.html`, `.htaccess` и папку `assets/`. Папки `docs/`, `tools/`, `.git/` и файлы `*.md` загружать не нужно; если они всё же попадут на сервер, `.htaccess` закрывает к ним доступ.
+5. Загрузить в `htdocs` **содержимое** проекта: `index.html`, `education.html`, `projects.html`, `about.html`, `contact.html`, `404.html`, `.htaccess` и папку `assets/`. Папки `docs/`, `tools/`, `tests/`, `.git/`, `.claude/` и файлы `*.md` загружать не нужно. Если они всё же попадут на сервер, `.htaccess` отдаст на них 403: запрещены dot-файлы `.git*` и `.claude`, папки `tools/`, `docs/`, `tests/` и расширения `md`, `py`, `zip`, `mmd`, `json`, `docx`, `pdf`, `txt` (проверяется тестом T19).
 6. Проверить: `http://…` перенаправляет на `https://…`, несуществующий адрес показывает нашу 404, переключатель языков работает.
 
 > InfinityFree при первом визите может показать проверку браузера с технической cookie `__test`. Это механизм хостинга, а не сайта; он упомянут в privacy statement.
@@ -107,11 +107,9 @@ python tests/screenshots.py [base_url]
 
 Элемент с `data-i18n` должен содержать только текст: при смене языка его содержимое целиком заменяется через `textContent`.
 
-## Как заменить аватар на фото
+## Как заменить фото
 
-В `index.html` заменить блок `<div class="avatar" …>SS</div>` на
-`<img class="avatar" src="assets/img/photo.jpg" alt="Санжар Сапархан" data-i18n-attr="alt:common.name" width="144" height="144">`.
-Для фото лучше взять квадратное изображение в WebP/JPEG весом до 100 KB.
+Фото лежит в `assets/img/Sanzhik.jpg` и подключено в `index.html` как `<img class="avatar" … width="355" height="474">`. Чтобы заменить его, положите новый файл и поправьте `src`, `width` и `height` (реальные размеры картинки — так нет сдвига вёрстки). Портрет обрезается в круг через `object-fit: cover`, лицо держится за счёт `object-position: 50% 30%`. Желательно взять JPEG или WebP весом до 100 KB. Имя файла на хостинге чувствительно к регистру.
 
 ## Внешние ресурсы и лицензии
 

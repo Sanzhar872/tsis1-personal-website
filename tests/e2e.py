@@ -479,6 +479,20 @@ def main():
             return ev
         record("T18", "NFR-03 / NFR-02", "Lighthouse on the live home page: Performance >= 90 (mobile and desktop)", t17)
 
+        # ------------------------------------------------------------------ NFR-05 deny rules
+        def t19():
+            ctx, pg = new_ctx()
+            probes = ["README.md", "AGENTS.md", "tools/check-i18n.js", "tests/e2e.py", "docs/worklog.md",
+                      ".gitignore", ".git/config", ".claude/launch.json", "tsis1-site.zip"]
+            got = {path: pg.request.get(f"{BASE}/{path}", max_redirects=0).status for path in probes}
+            public = {path: pg.request.get(f"{BASE}/{path}").status for path in ("assets/css/style.css", "assets/js/i18n/kk.js")}
+            ctx.close()
+            leaked = {k: v for k, v in got.items() if v != 403}
+            assert not leaked, f"not denied with 403: {leaked}"
+            assert all(v == 200 for v in public.values()), f"public assets blocked: {public}"
+            return {"denied_403": got, "public_200": public}
+        record("T19", "NFR-05 / NFR-04", "Repository/dev files are denied (403) even if uploaded by mistake; site assets stay public", t19)
+
         browser.close()
 
     finished = datetime.datetime.now().isoformat(timespec="seconds")

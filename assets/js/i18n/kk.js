@@ -32,7 +32,7 @@ window.I18N.kk = {
   "nav.about": "Мен туралы",
   "nav.contact": "Байланыс",
   "footer.rights": "© 2026 Санжар Сапархан",
-  "footer.note": "Cookie мен аналитика жоқ.",
+  "footer.note": "Сайт cookie орнатпайды және аналитиканы пайдаланбайды.",
   "footer.privacy": "Құпиялылық",
   "footer.linksLabel": "Кәсіби профильдер",
   "footer.githubLabel": "GitHub (жаңа бетте ашылады)",
@@ -146,6 +146,7 @@ window.I18N.kk = {
 
   /* ---- Contact & privacy ---- */
   "contact.h1": "Байланыс",
+  "contact.profiles.title": "Кәсіби профильдер",
   "contact.lead": "Менімен кәсіби профильдер арқылы байланысқан ыңғайлы.",
   "contact.github.handle": "github.com/Sanzhar872",
   "contact.github.label": "GitHub: github.com/Sanzhar872 (жаңа бетте ашылады)",
