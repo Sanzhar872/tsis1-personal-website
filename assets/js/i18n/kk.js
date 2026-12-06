@@ -81,7 +81,7 @@ window.I18N.kk = {
   "edu.subj.db.title": "Деректер қоры",
   "edu.subj.db.text": "Реляциялық модель, схемаларды жобалау, нормализация және SQL сұраулары.",
   "edu.subj.web.title": "Веб-әзірлеу",
-  "edu.subj.web.text": "HTML, CSS және JavaScript, клиент-сервер архитектурасы және веб-қосымшалар жасау.",
+  "edu.subj.web.text": "HTML, CSS және JavaScript, Angular (фронтенд) және Django (бэкенд) фреймворктері, клиент-сервер архитектурасы және веб-қосымшалар жасау.",
   "edu.subj.net.title": "IT-инфрақұрылым және компьютерлік желілер",
   "edu.subj.net.text": "OSI және TCP/IP модельдері, IP-адрестеу, маршруттау және IT-инфрақұрылым негіздері.",
 
@@ -92,7 +92,7 @@ window.I18N.kk = {
   "proj.label.role": "Менің рөлім",
   "proj.label.stack": "Технологиялар",
   "proj.badge.solo": "Жеке жоба",
-  "proj.badge.team": "Командалық жоба",
+  "proj.badge.team": "Командалық оқу жобасы (ҚБТУ)",
   "proj.demo": "Демо",
   "proj.p1.name": "Auto Razbor Zhomart",
   "proj.p1.desc": "Авторазборға арналған қосалқы бөлшектер каталогы сайты.",

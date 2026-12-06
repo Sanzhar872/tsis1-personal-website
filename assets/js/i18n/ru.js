@@ -81,7 +81,7 @@ window.I18N.ru = {
   "edu.subj.db.title": "Базы данных",
   "edu.subj.db.text": "Реляционная модель, проектирование схем, нормализация и SQL-запросы.",
   "edu.subj.web.title": "Веб-разработка",
-  "edu.subj.web.text": "HTML, CSS и JavaScript, клиент-серверная архитектура и создание веб-приложений.",
+  "edu.subj.web.text": "HTML, CSS и JavaScript, фреймворки Angular (фронтенд) и Django (бэкенд), клиент-серверная архитектура и создание веб-приложений.",
   "edu.subj.net.title": "ИТ-инфраструктура и компьютерные сети",
   "edu.subj.net.text": "Модели OSI и TCP/IP, IP-адресация, маршрутизация и основы ИТ-инфраструктуры.",
 
@@ -92,7 +92,7 @@ window.I18N.ru = {
   "proj.label.role": "Моя роль",
   "proj.label.stack": "Стек",
   "proj.badge.solo": "Личный проект",
-  "proj.badge.team": "Командный проект",
+  "proj.badge.team": "Учебный командный проект (KBTU)",
   "proj.demo": "Демо",
   "proj.p1.name": "Auto Razbor Zhomart",
   "proj.p1.desc": "Сайт-каталог запчастей авторазбора.",

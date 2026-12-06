@@ -81,7 +81,7 @@ window.I18N.en = {
   "edu.subj.db.title": "Databases",
   "edu.subj.db.text": "The relational model, schema design, normalisation and SQL queries.",
   "edu.subj.web.title": "Web Development",
-  "edu.subj.web.text": "HTML, CSS and JavaScript, client–server architecture and building web applications.",
+  "edu.subj.web.text": "HTML, CSS and JavaScript, the Angular (front end) and Django (back end) frameworks, client–server architecture and building web applications.",
   "edu.subj.net.title": "IT Infrastructure and Computer Networks",
   "edu.subj.net.text": "OSI and TCP/IP models, IP addressing, routing and IT infrastructure basics.",
 
@@ -92,7 +92,7 @@ window.I18N.en = {
   "proj.label.role": "My role",
   "proj.label.stack": "Stack",
   "proj.badge.solo": "Solo project",
-  "proj.badge.team": "Team project",
+  "proj.badge.team": "Team course project (KBTU)",
   "proj.demo": "Demo",
   "proj.p1.name": "Auto Razbor Zhomart",
   "proj.p1.desc": "A parts catalogue website for an auto parts yard.",

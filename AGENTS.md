@@ -13,7 +13,7 @@ This repository is the personal website of **Sanzhar Saparkhan** (KBTU student),
 1. **Do not invent facts** about the author: biography, grades, awards, employers, dates, numbers, skills or stack. Use only `docs/initial-prompt.md`, the decisions in `docs/worklog.md`, or what the author tells you. If something is missing, ask.
 2. **Do not publish personal data:** phone number, home address, student ID, grades, documents, email, or the business's revenue or other financial data. Professional profiles (GitHub, LinkedIn) are the only contacts.
 3. **The sales growth figure (≈50–80% since June 2026)** must always be worded as the author's *approximate estimate*, and must mention that part of the growth came from a new shipment of parts.
-4. **Cinema Web** must always be labelled as a team project.
+4. **Cinema Web** must always be labelled as a team course project at KBTU (badge `proj.badge.team`). The author's contribution: backend and the 3D Hall feature.
 5. **No dependencies:** no frameworks, npm packages, bundlers, CDNs, web fonts, analytics or trackers. No `fetch()` for translations.
 6. **No inline JavaScript or CSS:** no `onclick=`, no `<script>` bodies, no `style=` attributes. The CSP in `.htaccess` (`script-src 'self'; style-src 'self'`) would block them.
 7. **No secrets** in the repository.
